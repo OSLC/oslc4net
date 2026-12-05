@@ -105,79 +105,65 @@ public record RootServicesDto
             {
                 About = root.GetAttribute("about", "http://www.w3.org/1999/02/22-rdf-syntax-ns#"),
                 Title = root.SelectSingleNode("dc:title", nsManager)?.InnerText ?? "Root Services",
-                OAuthRealmName =
-                    root.SelectSingleNode("jfs:oauthRealmName", nsManager)?.InnerText ?? "",
+                OAuthRealmName = root.SelectSingleNode("jfs:oauthRealmName", nsManager)?.InnerText
+                    ?? "",
                 OAuthDomain = root.SelectSingleNode("jfs:oauthDomain", nsManager)?.InnerText ?? "",
                 AmServiceProviders = new ResourceReference
                 {
-                    Resource =
-                        (
-                            root.SelectSingleNode("oslc_am:amServiceProviders", nsManager)
-                            as XmlElement
-                        )?.GetAttribute("resource", "http://www.w3.org/1999/02/22-rdf-syntax-ns#")
+                    Resource = (
+                        root.SelectSingleNode("oslc_am:amServiceProviders", nsManager) as XmlElement
+                    )?.GetAttribute("resource", "http://www.w3.org/1999/02/22-rdf-syntax-ns#")
                         ?? "",
                 },
                 RmServiceProviders = new ResourceReference
                 {
-                    Resource =
-                        (
-                            root.SelectSingleNode("oslc_rm:rmServiceProviders", nsManager)
-                            as XmlElement
-                        )?.GetAttribute("resource", "http://www.w3.org/1999/02/22-rdf-syntax-ns#")
+                    Resource = (
+                        root.SelectSingleNode("oslc_rm:rmServiceProviders", nsManager) as XmlElement
+                    )?.GetAttribute("resource", "http://www.w3.org/1999/02/22-rdf-syntax-ns#")
                         ?? "",
                 },
                 CmServiceProviders = new ResourceReference
                 {
-                    Resource =
-                        (
-                            root.SelectSingleNode("oslc_cm:cmServiceProviders", nsManager)
-                            as XmlElement
-                        )?.GetAttribute("resource", "http://www.w3.org/1999/02/22-rdf-syntax-ns#")
+                    Resource = (
+                        root.SelectSingleNode("oslc_cm:cmServiceProviders", nsManager) as XmlElement
+                    )?.GetAttribute("resource", "http://www.w3.org/1999/02/22-rdf-syntax-ns#")
                         ?? "",
                 },
                 OAuthRequestConsumerKeyUrl = new ResourceReference
                 {
-                    Resource =
-                        (
-                            root.SelectSingleNode("jfs:oauthRequestConsumerKeyUrl", nsManager)
-                            as XmlElement
-                        )?.GetAttribute("resource", "http://www.w3.org/1999/02/22-rdf-syntax-ns#")
+                    Resource = (
+                        root.SelectSingleNode("jfs:oauthRequestConsumerKeyUrl", nsManager)
+                        as XmlElement
+                    )?.GetAttribute("resource", "http://www.w3.org/1999/02/22-rdf-syntax-ns#")
                         ?? "",
                 },
                 OAuthApprovalModuleUrl = new ResourceReference
                 {
-                    Resource =
-                        (
-                            root.SelectSingleNode("jfs:oauthApprovalModuleUrl", nsManager)
-                            as XmlElement
-                        )?.GetAttribute("resource", "http://www.w3.org/1999/02/22-rdf-syntax-ns#")
+                    Resource = (
+                        root.SelectSingleNode("jfs:oauthApprovalModuleUrl", nsManager) as XmlElement
+                    )?.GetAttribute("resource", "http://www.w3.org/1999/02/22-rdf-syntax-ns#")
                         ?? "",
                 },
                 OAuthRequestTokenUrl = new ResourceReference
                 {
-                    Resource =
-                        (
-                            root.SelectSingleNode("jfs:oauthRequestTokenUrl", nsManager)
-                            as XmlElement
-                        )?.GetAttribute("resource", "http://www.w3.org/1999/02/22-rdf-syntax-ns#")
+                    Resource = (
+                        root.SelectSingleNode("jfs:oauthRequestTokenUrl", nsManager) as XmlElement
+                    )?.GetAttribute("resource", "http://www.w3.org/1999/02/22-rdf-syntax-ns#")
                         ?? "",
                 },
                 OAuthUserAuthorizationUrl = new ResourceReference
                 {
-                    Resource =
-                        (
-                            root.SelectSingleNode("jfs:oauthUserAuthorizationUrl", nsManager)
-                            as XmlElement
-                        )?.GetAttribute("resource", "http://www.w3.org/1999/02/22-rdf-syntax-ns#")
+                    Resource = (
+                        root.SelectSingleNode("jfs:oauthUserAuthorizationUrl", nsManager)
+                        as XmlElement
+                    )?.GetAttribute("resource", "http://www.w3.org/1999/02/22-rdf-syntax-ns#")
                         ?? "",
                 },
                 OAuthAccessTokenUrl = new ResourceReference
                 {
-                    Resource =
-                        (
-                            root.SelectSingleNode("jfs:oauthAccessTokenUrl", nsManager)
-                            as XmlElement
-                        )?.GetAttribute("resource", "http://www.w3.org/1999/02/22-rdf-syntax-ns#")
+                    Resource = (
+                        root.SelectSingleNode("jfs:oauthAccessTokenUrl", nsManager) as XmlElement
+                    )?.GetAttribute("resource", "http://www.w3.org/1999/02/22-rdf-syntax-ns#")
                         ?? "",
                 },
             };
