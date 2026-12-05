@@ -1,5 +1,6 @@
 /*******************************************************************************
  * Copyright (c) 2013 IBM Corporation.
+ * Copyright (c) 2026 Andrii Berezovskyi and OSLC4Net contributors.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v1.0
@@ -30,10 +31,7 @@ public class QueryUtils
     /// </summary>
     /// <param name="prefixExpression">the oslc.prefix expression</param>
     /// <returns>the prefix map</returns>
-    public static IDictionary<string, string>
-    ParsePrefixes(
-        string prefixExpression
-    )
+    public static IDictionary<string, string> ParsePrefixes(string prefixExpression)
     {
         if (prefixExpression == null)
         {
@@ -44,12 +42,10 @@ public class QueryUtils
         var rawTree = (CommonTree)parser.Result;
 
         var rawPrefixes = rawTree.Children;
-        var prefixMap =
-            new PrefixMap(rawPrefixes.Count);
+        var prefixMap = new PrefixMap(rawPrefixes.Count);
 
         foreach (CommonTree rawPrefix in rawPrefixes)
         {
-
             if (rawPrefix.Token == Tokens.Skip || rawPrefix is CommonErrorNode)
             {
                 throw new ParseException(rawPrefix.ToString());
@@ -60,7 +56,10 @@ public class QueryUtils
 
             uri = uri.Substring(1, uri.Length - 2);
 
-            prefixMap.Add(pn, uri);
+            if (!prefixMap.TryAdd(pn, uri))
+            {
+                throw new ParseException($"Duplicate prefix: {pn}");
+            }
         }
 
         return prefixMap;
@@ -74,8 +73,7 @@ public class QueryUtils
     /// <param name="prefixMap">map between XML namespace prefixes and
     /// associated URLs</param>
     /// <returns>the parsed where clause</returns>
-    public static WhereClause
-    ParseWhere(
+    public static WhereClause ParseWhere(
         string whereExpression,
         IDictionary<string, string> prefixMap
     )
@@ -92,7 +90,6 @@ public class QueryUtils
             }
 
             return (WhereClause)new WhereClauseImpl(rawTree, prefixMap);
-
         }
         catch (RecognitionException e)
         {
@@ -108,8 +105,7 @@ public class QueryUtils
     /// <param name="prefixMap">map between XML namespace prefixes and
     /// associated URLs</param>
     /// <returns>the parsed select clause</returns>
-    public static SelectClause
-    ParseSelect(
+    public static SelectClause ParseSelect(
         string selectExpression,
         IDictionary<string, string> prefixMap
     )
@@ -126,7 +122,6 @@ public class QueryUtils
             }
 
             return new SelectClauseImpl(rawTree, prefixMap);
-
         }
         catch (RecognitionException e)
         {
@@ -142,8 +137,7 @@ public class QueryUtils
     /// <param name="prefixMap"map between XML namespace prefixes and
     ///associated URLs></param>
     /// <returns>the parsed properties clause</returns>
-    public static PropertiesClause
-    parseProperties(
+    public static PropertiesClause parseProperties(
         string propertiesExpression,
         IDictionary<string, string> prefixMap
     )
@@ -160,7 +154,6 @@ public class QueryUtils
             }
 
             return new PropertiesClauseImpl(rawTree, prefixMap);
-
         }
         catch (RecognitionException e)
         {
@@ -176,15 +169,13 @@ public class QueryUtils
     /// <param name="prefixMap">map between XML namespace prefixes and
     /// associated URLs</param>
     /// <returns></returns>
-    public static OrderByClause
-    ParseOrderBy(
+    public static OrderByClause ParseOrderBy(
         string orderByExpression,
         IDictionary<string, string> prefixMap
     )
     {
         try
         {
-
             var parser = new OslcOrderByParser(orderByExpression);
             var rawTree = (CommonTree)parser.Result;
             var child = rawTree.GetChild(0);
@@ -195,7 +186,6 @@ public class QueryUtils
             }
 
             return (OrderByClause)new SortTermsImpl(rawTree, prefixMap);
-
         }
         catch (RecognitionException e)
         {
@@ -224,11 +214,13 @@ public class QueryUtils
     /// </summary>
     /// <param name="properties"></param>
     /// <returns>the property map</returns>
-    public static IDictionary<string, object>
-    InvertSelectedProperties(Properties properties)
+    public static IDictionary<string, object> InvertSelectedProperties(Properties properties)
     {
         var children = properties.Children;
-        IDictionary<string, object> result = new Dictionary<string, object>(children.Count, StringComparer.Ordinal);
+        IDictionary<string, object> result = new Dictionary<string, object>(
+            children.Count,
+            StringComparer.Ordinal
+        );
 
         foreach (var property in children)
         {
@@ -245,7 +237,6 @@ public class QueryUtils
                 case PropertyType.IDENTIFIER:
                     if (property.IsWildcard)
                     {
-
                         if (result is SingletonWildcardProperties)
                         {
                             break;
@@ -254,7 +245,8 @@ public class QueryUtils
                         if (result is NestedWildcardProperties)
                         {
                             result = new BothWildcardPropertiesImpl(
-                                    (NestedWildcardPropertiesImpl)result);
+                                (NestedWildcardPropertiesImpl)result
+                            );
                         }
                         else
                         {
@@ -262,19 +254,16 @@ public class QueryUtils
                         }
 
                         break;
-
                     }
                     else
                     {
-
                         if (result is SingletonWildcardProperties)
                         {
                             break;
                         }
                     }
 
-                    result.Add(propertyName,
-                               OSLC4NetConstants.OSLC4NET_PROPERTY_SINGLETON);
+                    result[propertyName!] = OSLC4NetConstants.OSLC4NET_PROPERTY_SINGLETON;
 
                     break;
 
@@ -294,21 +283,39 @@ public class QueryUtils
 
                             ((NestedWildcardPropertiesImpl)result).commonNestedProperties =
                                 InvertSelectedProperties((NestedProperty)property);
-
                         }
                         else
                         {
                             MergePropertyMaps(
                                 wildcardProperties.CommonNestedProperties(),
-                                InvertSelectedProperties((NestedProperty)property));
+                                InvertSelectedProperties((NestedProperty)property)
+                            );
                         }
 
                         break;
                     }
 
-                    result.Add(propertyName,
-                               InvertSelectedProperties(
-                                       (NestedProperty)property));
+                    if (result is SingletonWildcardProperties)
+                    {
+                        break;
+                    }
+
+                    var nestedProperties = InvertSelectedProperties((NestedProperty)property);
+
+                    if (result.TryGetValue(propertyName!, out var existingProperties))
+                    {
+                        if (
+                            existingProperties
+                            is IDictionary<string, object> existingNestedProperties
+                        )
+                        {
+                            MergePropertyMaps(existingNestedProperties, nestedProperties);
+                        }
+
+                        break;
+                    }
+
+                    result.Add(propertyName!, nestedProperties);
 
                     break;
             }
@@ -319,20 +326,17 @@ public class QueryUtils
             return result;
         }
 
-        var commonNestedProperties =
-            ((NestedWildcardProperties)result).CommonNestedProperties();
+        var commonNestedProperties = ((NestedWildcardProperties)result).CommonNestedProperties();
 
         foreach (var propertyName in result.Keys)
         {
+            var selectedProperties = result[propertyName];
 
-            var nestedProperties =
-                (IDictionary<string, object>)result[propertyName];
-
-            if (nestedProperties == OSLC4NetConstants.OSLC4NET_PROPERTY_SINGLETON)
+            if (selectedProperties == OSLC4NetConstants.OSLC4NET_PROPERTY_SINGLETON)
             {
-                result.Add(propertyName, commonNestedProperties);
+                result[propertyName] = commonNestedProperties;
             }
-            else
+            else if (selectedProperties is IDictionary<string, object> nestedProperties)
             {
                 MergePropertyMaps(nestedProperties, commonNestedProperties);
             }
@@ -350,14 +354,10 @@ public class QueryUtils
     /// <param name="searchTermsExpression">contents of an oslc.searchTerms HTTP query
     /// parameter</param>
     /// <returns>the parsed search terms clause</returns>
-    public static SearchTermsClause
-    ParseSearchTerms(
-        string searchTermsExpression
-    )
+    public static SearchTermsClause ParseSearchTerms(string searchTermsExpression)
     {
         try
         {
-
             var parser = new OslcSearchTermsParser(searchTermsExpression);
             var rawTree = (CommonTree)parser.Result;
             var child = (CommonTree)rawTree.GetChild(0);
@@ -376,11 +376,15 @@ public class QueryUtils
 
                 var rawString = str.Text;
 
+                if (rawString.Length < 2 || rawString[0] != '"' || rawString[^1] != '"')
+                {
+                    throw new ParseException($"Invalid search term: {rawString}");
+                }
+
                 stringList.Add(rawString.Substring(1, rawString.Length - 2));
             }
 
             return stringList;
-
         }
         catch (RecognitionException e)
         {
@@ -393,21 +397,16 @@ public class QueryUtils
     /// </summary>
     private sealed class PrefixMap : Dictionary<string, string>
     {
-        public
-        PrefixMap(int size)
-            : base(size)
-        {
-        }
+        public PrefixMap(int size)
+            : base(size) { }
 
-        public override string
-        ToString()
+        public override string ToString()
         {
             var buffer = new StringBuilder();
             var first = true;
 
             foreach (var key in Keys)
             {
-
                 if (first)
                 {
                     first = false;
@@ -433,20 +432,16 @@ public class QueryUtils
     /// </summary>
     private sealed class StringList : List<string>, SearchTermsClause
     {
-        public
-        StringList(int size) : base(size)
-        {
-        }
+        public StringList(int size)
+            : base(size) { }
 
-        public override string
-        ToString()
+        public override string ToString()
         {
             var buffer = new StringBuilder();
             var first = true;
 
             foreach (var str in this)
             {
-
                 if (first)
                 {
                     first = false;
@@ -468,58 +463,49 @@ public class QueryUtils
     /// <summary>
     /// Implementation of SingletonWildcardProperties
     /// </summary>
-    private sealed class SingletonWildcardPropertiesImpl :
-        Dictionary<string, object>,
-        SingletonWildcardProperties
+    private sealed class SingletonWildcardPropertiesImpl
+        : Dictionary<string, object>,
+            SingletonWildcardProperties
     {
-        public
-        SingletonWildcardPropertiesImpl() : base(0)
-        {
-        }
+        public SingletonWildcardPropertiesImpl()
+            : base(0) { }
     }
 
     /// <summary>
     /// Implementation of NestedWildcardProperties
     /// </summary>
-    private class NestedWildcardPropertiesImpl :
-         Dictionary<string, object>,
-         NestedWildcardProperties
+    private class NestedWildcardPropertiesImpl
+        : Dictionary<string, object>,
+            NestedWildcardProperties
     {
-        public
-        NestedWildcardPropertiesImpl(IDictionary<string, object> accumulated) : base(accumulated)
-        {
-        }
+        public NestedWildcardPropertiesImpl(IDictionary<string, object> accumulated)
+            : base(accumulated) { }
 
-        protected
-        NestedWildcardPropertiesImpl()
-        {
-        }
+        protected NestedWildcardPropertiesImpl() { }
 
-        public IDictionary<string, object>
-        CommonNestedProperties()
+        public IDictionary<string, object> CommonNestedProperties()
         {
             return commonNestedProperties;
         }
 
-        internal IDictionary<string, object> commonNestedProperties =
-            new Dictionary<string, object>(StringComparer.Ordinal);
+        internal IDictionary<string, object> commonNestedProperties = new Dictionary<
+            string,
+            object
+        >(StringComparer.Ordinal);
     }
 
     /// <summary>
     /// Implementation of both SingletonWildcardProperties and
     /// NestedWildcardProperties
     /// </summary>
-    private sealed class BothWildcardPropertiesImpl :
-        NestedWildcardPropertiesImpl,
-        SingletonWildcardProperties
+    private sealed class BothWildcardPropertiesImpl
+        : NestedWildcardPropertiesImpl,
+            SingletonWildcardProperties
     {
-        public
-        BothWildcardPropertiesImpl()
-        {
-        }
+        public BothWildcardPropertiesImpl() { }
 
-        public
-        BothWildcardPropertiesImpl(NestedWildcardPropertiesImpl accumulated) : this()
+        public BothWildcardPropertiesImpl(NestedWildcardPropertiesImpl accumulated)
+            : this()
         {
             commonNestedProperties = accumulated.CommonNestedProperties();
         }
@@ -531,8 +517,7 @@ public class QueryUtils
     /// </summary>
     /// <param name="lhs">target of property map merge</param>
     /// <param name="rhs">source of property map merge</param>
-    private static void
-    MergePropertyMaps(
+    private static void MergePropertyMaps(
         IDictionary<string, object> lhs,
         IDictionary<string, object> rhs
     )
@@ -541,27 +526,32 @@ public class QueryUtils
 
         foreach (var propertyName in propertyNames)
         {
+            var rhsValue = rhs[propertyName];
 
-            var lhsNestedProperties =
-                (IDictionary<string, object>)lhs[propertyName];
-            var rhsNestedProperties =
-                (IDictionary<string, object>)rhs[propertyName];
+            if (!lhs.TryGetValue(propertyName, out var lhsValue))
+            {
+                lhs.Add(propertyName, rhsValue);
+                continue;
+            }
 
-            if (lhsNestedProperties == rhsNestedProperties)
+            if (lhsValue == rhsValue || lhsValue == OSLC4NetConstants.OSLC4NET_PROPERTY_SINGLETON)
             {
                 continue;
             }
 
-            if (lhsNestedProperties == null ||
-                lhsNestedProperties == OSLC4NetConstants.OSLC4NET_PROPERTY_SINGLETON)
+            if (rhsValue == OSLC4NetConstants.OSLC4NET_PROPERTY_SINGLETON)
             {
-
-                lhs.Add(propertyName, rhsNestedProperties);
-
+                lhs[propertyName] = rhsValue;
                 continue;
             }
 
-            MergePropertyMaps(lhsNestedProperties, rhsNestedProperties);
+            if (
+                lhsValue is IDictionary<string, object> lhsNestedProperties
+                && rhsValue is IDictionary<string, object> rhsNestedProperties
+            )
+            {
+                MergePropertyMaps(lhsNestedProperties, rhsNestedProperties);
+            }
         }
     }
 }
