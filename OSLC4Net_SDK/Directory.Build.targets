@@ -15,7 +15,7 @@
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(IsAspireHost)' == 'true'">
-    <!-- Aspire resolves RID-specific packages; keep all supported CI and developer RIDs in one lock file. -->
+    <!-- Aspire 17 treats the host RID package as implicit; reference every supported RID so lock files stay cross-platform. -->
     <RuntimeIdentifiers Condition="'$(RuntimeIdentifiers)' == ''"
       >linux-x64;linux-arm64;osx-arm64;win-x64</RuntimeIdentifiers>
   </PropertyGroup>
@@ -26,49 +26,41 @@
       Include="Aspire.Dashboard.Sdk.linux-x64"
       VersionOverride="$(AspireVersion)"
       ExcludeAssets="all"
-      Condition="'$(NETCoreSdkRuntimeIdentifier)' != 'linux-x64'"
     />
     <PackageReference
       Include="Aspire.Dashboard.Sdk.linux-arm64"
       VersionOverride="$(AspireVersion)"
       ExcludeAssets="all"
-      Condition="'$(NETCoreSdkRuntimeIdentifier)' != 'linux-arm64'"
     />
     <PackageReference
       Include="Aspire.Dashboard.Sdk.osx-arm64"
       VersionOverride="$(AspireVersion)"
       ExcludeAssets="all"
-      Condition="'$(NETCoreSdkRuntimeIdentifier)' != 'osx-arm64'"
     />
     <PackageReference
       Include="Aspire.Dashboard.Sdk.win-x64"
       VersionOverride="$(AspireVersion)"
       ExcludeAssets="all"
-      Condition="'$(NETCoreSdkRuntimeIdentifier)' != 'win-x64'"
     />
     <PackageReference
       Include="Aspire.Hosting.Orchestration.linux-x64"
       VersionOverride="$(AspireVersion)"
       ExcludeAssets="all"
-      Condition="'$(NETCoreSdkRuntimeIdentifier)' != 'linux-x64'"
     />
     <PackageReference
       Include="Aspire.Hosting.Orchestration.linux-arm64"
       VersionOverride="$(AspireVersion)"
       ExcludeAssets="all"
-      Condition="'$(NETCoreSdkRuntimeIdentifier)' != 'linux-arm64'"
     />
     <PackageReference
       Include="Aspire.Hosting.Orchestration.osx-arm64"
       VersionOverride="$(AspireVersion)"
       ExcludeAssets="all"
-      Condition="'$(NETCoreSdkRuntimeIdentifier)' != 'osx-arm64'"
     />
     <PackageReference
       Include="Aspire.Hosting.Orchestration.win-x64"
       VersionOverride="$(AspireVersion)"
       ExcludeAssets="all"
-      Condition="'$(NETCoreSdkRuntimeIdentifier)' != 'win-x64'"
     />
   </ItemGroup>
 </Project>
