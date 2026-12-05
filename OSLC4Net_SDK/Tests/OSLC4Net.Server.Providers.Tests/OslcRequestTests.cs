@@ -22,12 +22,14 @@ public sealed class OslcRequestTests
     {
         var headers = new Dictionary<string, string[]>
         {
-            ["Configuration-Context"] = ["https://example.com/configs/1"]
+            ["Configuration-Context"] = ["https://example.com/configs/1"],
         };
         var request = new OslcRequest(CreateEmptyGraph(), headers);
 
         await Assert.That(request.ConfigurationContext).IsNotNull();
-        await Assert.That(request.ConfigurationContext!.AbsoluteUri).IsEqualTo("https://example.com/configs/1");
+        await Assert
+            .That(request.ConfigurationContext!.AbsoluteUri)
+            .IsEqualTo("https://example.com/configs/1");
     }
 
     [Test]
@@ -35,7 +37,7 @@ public sealed class OslcRequestTests
     {
         var headers = new Dictionary<string, string[]>
         {
-            ["Configuration-Context"] = ["relative/path"]
+            ["Configuration-Context"] = ["relative/path"],
         };
         var request = new OslcRequest(CreateEmptyGraph(), headers);
 
@@ -47,7 +49,7 @@ public sealed class OslcRequestTests
     {
         var headers = new Dictionary<string, string[]>
         {
-            ["Configuration-Context"] = ["not a valid uri"]
+            ["Configuration-Context"] = ["not a valid uri"],
         };
         var request = new OslcRequest(CreateEmptyGraph(), headers);
 
@@ -67,12 +69,14 @@ public sealed class OslcRequestTests
     {
         var headers = new Dictionary<string, string[]>
         {
-            ["configuration-context"] = ["https://example.com/configs/2"]
+            ["configuration-context"] = ["https://example.com/configs/2"],
         };
         var request = new OslcRequest(CreateEmptyGraph(), headers);
 
         await Assert.That(request.ConfigurationContext).IsNotNull();
-        await Assert.That(request.ConfigurationContext!.AbsoluteUri).IsEqualTo("https://example.com/configs/2");
+        await Assert
+            .That(request.ConfigurationContext!.AbsoluteUri)
+            .IsEqualTo("https://example.com/configs/2");
     }
 
     [Test]
@@ -80,12 +84,20 @@ public sealed class OslcRequestTests
     {
         var headers = new Dictionary<string, string[]>
         {
-            ["Prefer"] = ["return=representation; include=\"http://www.w3.org/ns/ldp#PreferMinimalContainer\"", "respond-async"]
+            ["Prefer"] =
+            [
+                "return=representation; include=\"http://www.w3.org/ns/ldp#PreferMinimalContainer\"",
+                "respond-async",
+            ],
         };
         var request = new OslcRequest(CreateEmptyGraph(), headers);
 
         await Assert.That(request.Prefer).Count().IsEqualTo(2);
-        await Assert.That(request.Prefer[0]).IsEqualTo("return=representation; include=\"http://www.w3.org/ns/ldp#PreferMinimalContainer\"");
+        await Assert
+            .That(request.Prefer[0])
+            .IsEqualTo(
+                "return=representation; include=\"http://www.w3.org/ns/ldp#PreferMinimalContainer\""
+            );
         await Assert.That(request.Prefer[1]).IsEqualTo("respond-async");
     }
 
@@ -100,10 +112,7 @@ public sealed class OslcRequestTests
     [Test]
     public async Task Prefer_CaseInsensitiveHeaderName_ReturnsValues()
     {
-        var headers = new Dictionary<string, string[]>
-        {
-            ["prefer"] = ["return=minimal"]
-        };
+        var headers = new Dictionary<string, string[]> { ["prefer"] = ["return=minimal"] };
         var request = new OslcRequest(CreateEmptyGraph(), headers);
 
         await Assert.That(request.Prefer).Count().IsEqualTo(1);
@@ -113,10 +122,7 @@ public sealed class OslcRequestTests
     [Test]
     public async Task Slug_PresentHeader_ReturnsSlug()
     {
-        var headers = new Dictionary<string, string[]>
-        {
-            ["Slug"] = ["my-new-resource"]
-        };
+        var headers = new Dictionary<string, string[]> { ["Slug"] = ["my-new-resource"] };
         var request = new OslcRequest(CreateEmptyGraph(), headers);
 
         await Assert.That(request.Slug).IsEqualTo("my-new-resource");
@@ -133,10 +139,7 @@ public sealed class OslcRequestTests
     [Test]
     public async Task Slug_CaseInsensitiveHeaderName_ReturnsSlug()
     {
-        var headers = new Dictionary<string, string[]>
-        {
-            ["slug"] = ["lower-case-slug"]
-        };
+        var headers = new Dictionary<string, string[]> { ["slug"] = ["lower-case-slug"] };
         var request = new OslcRequest(CreateEmptyGraph(), headers);
 
         await Assert.That(request.Slug).IsEqualTo("lower-case-slug");
@@ -145,10 +148,7 @@ public sealed class OslcRequestTests
     [Test]
     public async Task OslcCoreVersion_PresentHeader_ReturnsVersion()
     {
-        var headers = new Dictionary<string, string[]>
-        {
-            ["OSLC-Core-Version"] = ["3.0"]
-        };
+        var headers = new Dictionary<string, string[]> { ["OSLC-Core-Version"] = ["3.0"] };
         var request = new OslcRequest(CreateEmptyGraph(), headers);
 
         await Assert.That(request.OslcCoreVersion).IsEqualTo("3.0");
@@ -165,10 +165,7 @@ public sealed class OslcRequestTests
     [Test]
     public async Task OslcCoreVersion_CaseInsensitiveHeaderName_ReturnsVersion()
     {
-        var headers = new Dictionary<string, string[]>
-        {
-            ["oslc-core-version"] = ["2.0"]
-        };
+        var headers = new Dictionary<string, string[]> { ["oslc-core-version"] = ["2.0"] };
         var request = new OslcRequest(CreateEmptyGraph(), headers);
 
         await Assert.That(request.OslcCoreVersion).IsEqualTo("2.0");
@@ -177,10 +174,7 @@ public sealed class OslcRequestTests
     [Test]
     public async Task HeaderValueAndValues_EmptyValuesArray_ReturnsNullAndEmpty()
     {
-        var headers = new Dictionary<string, string[]>
-        {
-            ["X-Empty"] = []
-        };
+        var headers = new Dictionary<string, string[]> { ["X-Empty"] = [] };
         var request = new OslcRequest(CreateEmptyGraph(), headers);
 
         await Assert.That(request.HeaderValue("X-Empty")).IsNull();
@@ -193,10 +187,7 @@ public sealed class OslcRequestTests
     public async Task GraphAndHeaders_ConstructorArguments_AreExposed()
     {
         IGraph graph = CreateEmptyGraph();
-        var headers = new Dictionary<string, string[]>
-        {
-            ["Custom"] = ["Value"]
-        };
+        var headers = new Dictionary<string, string[]> { ["Custom"] = ["Value"] };
         var request = new OslcRequest(graph, headers);
 
         await Assert.That(request.Graph).IsSameReferenceAs(graph);
@@ -208,10 +199,7 @@ public sealed class OslcRequestTests
     public async Task GenericOslcRequest_ExposesTypedResourcesAndSingleResource()
     {
         IGraph graph = CreateEmptyGraph();
-        var headers = new Dictionary<string, string[]>
-        {
-            ["Slug"] = ["typed-slug"]
-        };
+        var headers = new Dictionary<string, string[]> { ["Slug"] = ["typed-slug"] };
         var request = new OslcRequest<IResource>(graph, headers);
 
         await Assert.That(request.Slug).IsEqualTo("typed-slug");
