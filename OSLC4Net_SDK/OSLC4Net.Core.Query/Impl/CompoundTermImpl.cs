@@ -30,7 +30,7 @@ internal class CompoundTermImpl : SimpleTermImpl, CompoundTerm
             prefixMap
         )
     {
-        this.tree = tree;
+        this._tree = tree;
         this.isTopLevel = isTopLevel;
     }
 
@@ -41,8 +41,8 @@ internal class CompoundTermImpl : SimpleTermImpl, CompoundTerm
             if (children == null)
             {
                 var treeChildren = isTopLevel
-                    ? tree.Children
-                    : ((CommonTree)tree.GetChild(1)).Children;
+                    ? _tree.Children
+                    : ((CommonTree)_tree.GetChild(1)).Children;
 
                 children = new List<SimpleTerm>(treeChildren.Count - (isTopLevel ? 0 : 1));
 
@@ -109,7 +109,7 @@ internal class CompoundTermImpl : SimpleTermImpl, CompoundTerm
         return builder.ToString();
     }
 
-    private readonly CommonTree tree;
+    private readonly CommonTree _tree;
     private readonly bool isTopLevel;
     private IList<SimpleTerm> children;
 }
