@@ -118,8 +118,7 @@ public class RootServicesHelper
         parser.Load(rdfGraph, streamReader);
 
         // Find catalog URL
-        var catalogUrl =
-            TryGetPropertyValue(rdfGraph, _catalogNamespace, _catalogProperty)
+        var catalogUrl = TryGetPropertyValue(rdfGraph, _catalogNamespace, _catalogProperty)
             ?? TryGetPropertyValue(
                 rdfGraph,
                 "http://open-services.net/xmlns/oslc/",

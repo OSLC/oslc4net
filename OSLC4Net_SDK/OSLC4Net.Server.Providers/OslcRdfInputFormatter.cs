@@ -69,8 +69,7 @@ public class OslcRdfInputFormatter : TextInputFormatter
             OSLC4NetConstants.INNER_URI_HEADER,
             out var shuttleRequestUri
         );
-        var baseUri =
-            shuttleRequestUri.SingleOrDefault()?.ToSafeUri()
+        var baseUri = shuttleRequestUri.SingleOrDefault()?.ToSafeUri()
             ?? context.HttpContext.Request.GetEncodedUrl().ToSafeUri();
 
         IGraph graph;
