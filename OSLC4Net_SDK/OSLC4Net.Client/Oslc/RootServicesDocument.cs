@@ -29,8 +29,7 @@ public sealed class RootServicesDocument
         string? title = null
     )
     {
-        ServiceProviderCatalog =
-            serviceProviderCatalog
+        ServiceProviderCatalog = serviceProviderCatalog
             ?? throw new ArgumentNullException(nameof(serviceProviderCatalog));
         OAuth = oAuth;
         Title = title;

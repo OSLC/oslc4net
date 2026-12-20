@@ -266,8 +266,7 @@ public class OslcQueryResult : IEnumerator<OslcQueryResult>
             return;
         }
 
-        _membershipResource =
-            GetUriObject(_resultsMemberContainer, _ldpMembershipResourceUri)
+        _membershipResource = GetUriObject(_resultsMemberContainer, _ldpMembershipResourceUri)
             ?? _resultsMemberContainer;
 
         // A DirectContainer declaration describes the actual response representation and wins
@@ -496,8 +495,7 @@ public class OslcQueryResult : IEnumerator<OslcQueryResult>
             {
                 get
                 {
-                    var member =
-                        _triples.Current
+                    var member = _triples.Current
                         ?? throw new InvalidOperationException("Current element is null");
                     return (T)
                         _dotNetRdfHelper.FromDotNetRdfNode(
