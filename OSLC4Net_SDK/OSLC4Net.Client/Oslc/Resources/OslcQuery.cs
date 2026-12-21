@@ -15,13 +15,15 @@
  *******************************************************************************/
 
 using System.Globalization;
+using System.Net.Http.Headers;
 using System.Runtime.CompilerServices;
+using System.Text;
 using OSLC4Net.Core.DotNetRdfProvider;
 
 namespace OSLC4Net.Client.Oslc.Resources;
 
 /// <summary>
-///     Represents an OSLC query (HTTP GET) request to be made of a remote system.
+///     Represents an OSLC query request to be made of a remote system.
 ///     Immutable.
 /// </summary>
 public class OslcQuery
@@ -30,6 +32,7 @@ public class OslcQuery
     private readonly string capabilityUrl;
     private readonly string orderBy;
     private readonly OslcClient oslcClient;
+    private readonly Uri? memberRelation;
 
     private readonly int pageSize;
     private readonly string prefix;
@@ -48,9 +51,8 @@ public class OslcQuery
     /// </summary>
     /// <param name="oslcClient">the authenticated OSLC client</param>
     /// <param name="capabilityUrl">the URL that is the base </param>
-    public OslcQuery(OslcClient oslcClient, string capabilityUrl,
-        DotNetRdfHelper? rdfHelper = null) :
-        this(oslcClient, capabilityUrl, 0)
+    public OslcQuery(OslcClient oslcClient, string capabilityUrl, DotNetRdfHelper? rdfHelper = null)
+        : this(oslcClient, capabilityUrl, 0)
     {
         _rdfHelper = rdfHelper ?? Activator.CreateInstance<DotNetRdfHelper>();
     }
@@ -61,11 +63,12 @@ public class OslcQuery
     /// <param name="oslcClient">the authenticated OSLC client</param>
     /// <param name="capabilityUrl">capabilityUrl capabilityUrl the URL that is the base</param>
     /// <param name="oslcQueryParams">an OslcQueryParameters object</param>
-    public OslcQuery(OslcClient oslcClient, string capabilityUrl,
-        OslcQueryParameters oslcQueryParams) :
-        this(oslcClient, capabilityUrl, 0, oslcQueryParams)
-    {
-    }
+    public OslcQuery(
+        OslcClient oslcClient,
+        string capabilityUrl,
+        OslcQueryParameters oslcQueryParams
+    )
+        : this(oslcClient, capabilityUrl, 0, oslcQueryParams) { }
 
     /// <summary>
     ///     Create an OSLC query that uses the given page size
@@ -73,10 +76,8 @@ public class OslcQuery
     /// <param name="oslcClient">the authenticated OSLC client</param>
     /// <param name="capabilityUrl">the URL that is the base</param>
     /// <param name="pageSize">the number of results to include on each page (OslcQueryResult)</param>
-    public OslcQuery(OslcClient oslcClient, string capabilityUrl, int pageSize) :
-        this(oslcClient, capabilityUrl, pageSize, null)
-    {
-    }
+    public OslcQuery(OslcClient oslcClient, string capabilityUrl, int pageSize)
+        : this(oslcClient, capabilityUrl, pageSize, null) { }
 
     /// <summary>
     ///     Create an OSLC query that uses OSLC query parameters and the given page size
@@ -85,8 +86,12 @@ public class OslcQuery
     /// <param name="capabilityUrl">the URL that is the base</param>
     /// <param name="pageSize">the number of results to include on each page (OslcQueryResult)</param>
     /// <param name="oslcQueryParams">an OslcQueryParameters object</param>
-    public OslcQuery(OslcClient oslcClient, string capabilityUrl,
-        int pageSize, OslcQueryParameters oslcQueryParams)
+    public OslcQuery(
+        OslcClient oslcClient,
+        string capabilityUrl,
+        int pageSize,
+        OslcQueryParameters oslcQueryParams
+    )
     {
         this.oslcClient = oslcClient;
         this.capabilityUrl = capabilityUrl;
@@ -112,14 +117,44 @@ public class OslcQuery
         queryUrl = GetQueryUrl();
     }
 
-    internal OslcQuery(OslcQueryResult previousResult) :
-        this(previousResult.GetQuery(), previousResult.GetNextPageUrl())
+    /// <summary>
+    ///     Create an OSLC query with an explicitly declared query-result membership relation.
+    /// </summary>
+    /// <param name="oslcClient">the authenticated OSLC client</param>
+    /// <param name="capabilityUrl">the URL that is the query base</param>
+    /// <param name="pageSize">the number of results to include on each page</param>
+    /// <param name="oslcQueryParams">an <see cref="OslcQueryParameters" /> object</param>
+    /// <param name="memberRelation">
+    ///     the RDF property that relates the query result container to each result member
+    /// </param>
+    public OslcQuery(
+        OslcClient oslcClient,
+        string capabilityUrl,
+        int pageSize,
+        OslcQueryParameters oslcQueryParams,
+        Uri memberRelation
+    )
+        : this(oslcClient, capabilityUrl, pageSize, oslcQueryParams)
     {
+        ArgumentNullException.ThrowIfNull(memberRelation);
+        if (!memberRelation.IsAbsoluteUri)
+        {
+            throw new ArgumentException(
+                "The member relation must be an absolute URI.",
+                nameof(memberRelation)
+            );
+        }
+
+        this.memberRelation = memberRelation;
     }
 
-    private OslcQuery(OslcQuery previousQuery, string nextPageUrl) :
-        this(previousQuery.oslcClient, previousQuery.capabilityUrl, previousQuery.pageSize)
+    internal OslcQuery(OslcQueryResult previousResult)
+        : this(previousResult.GetQuery(), previousResult.GetNextPageUrl()) { }
+
+    private OslcQuery(OslcQuery previousQuery, string nextPageUrl)
+        : this(previousQuery.oslcClient, previousQuery.capabilityUrl, previousQuery.pageSize)
     {
+        memberRelation = previousQuery.memberRelation;
         queryUrl = nextPageUrl;
         uriBuilder = new UriBuilder(nextPageUrl);
     }
@@ -131,6 +166,8 @@ public class OslcQuery
     ///     results will have the same subject URI.
     /// </summary>
     public Uri QueryUri => uriBuilder.Uri;
+
+    internal Uri? MemberRelation => memberRelation;
 
     private void ApplyPagination()
     {
@@ -189,7 +226,7 @@ public class OslcQuery
     /// <summary>
     ///     Query URI string. Use <see cref="QueryUri" /> instead.
     /// </summary>
-    [Obsolete]
+    [Obsolete("Use QueryUri instead")]
     public string GetQueryUrl()
     {
         return queryUrl ??= uriBuilder.ToString();
@@ -197,8 +234,24 @@ public class OslcQuery
 
     public async Task<OslcQueryResult> Submit()
     {
-        return new OslcQueryResult(this, await GetResponseRawAsync().ConfigureAwait(false),
-            _rdfHelper);
+        return new OslcQueryResult(
+            this,
+            await GetResponseRawAsync().ConfigureAwait(false),
+            _rdfHelper
+        );
+    }
+
+    /// <summary>
+    ///     Submits the query as an HTTP POST whose body uses
+    ///     <c>application/x-www-form-urlencoded</c>, as defined by OSLC Query 3.0.
+    /// </summary>
+    public async Task<OslcQueryResult> SubmitPost()
+    {
+        return new OslcQueryResult(
+            this,
+            await GetPostResponseRawAsync().ConfigureAwait(false),
+            _rdfHelper
+        );
     }
 
     /// <summary>
@@ -208,7 +261,9 @@ public class OslcQuery
     /// <typeparam name="T">The type of OSLC resource to return</typeparam>
     /// <param name="cancellationToken">Optional cancellation token</param>
     /// <returns>An async enumerable of all query results across all pages</returns>
-    public async IAsyncEnumerable<T> SubmitAsync<T>([EnumeratorCancellation] CancellationToken cancellationToken = default)
+    public async IAsyncEnumerable<T> SubmitAsync<T>(
+        [EnumeratorCancellation] CancellationToken cancellationToken = default
+    )
     {
         OslcQueryResult? currentResult = await Submit().ConfigureAwait(false);
 
@@ -236,6 +291,19 @@ public class OslcQuery
     internal Task<HttpResponseMessage> GetResponseRawAsync()
     {
         return oslcClient.GetResourceRawAsync(QueryUri.ToString(), OSLCConstants.CT_RDF);
+    }
+
+    internal async Task<HttpResponseMessage> GetPostResponseRawAsync()
+    {
+        var query = QueryUri.Query.TrimStart('?');
+        using var request = new HttpRequestMessage(HttpMethod.Post, CapabilityUrl);
+        request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue(OSLCConstants.CT_RDF));
+        request.Headers.TryAddWithoutValidation(OSLCConstants.OSLC_CORE_VERSION, "2.0");
+        request.Content = new ByteArrayContent(Encoding.UTF8.GetBytes(query));
+        request.Content.Headers.ContentType = new MediaTypeHeaderValue(
+            "application/x-www-form-urlencoded"
+        );
+        return await oslcClient.GetHttpClient().SendAsync(request).ConfigureAwait(false);
     }
 
     private void QueryParam(string name, string value)

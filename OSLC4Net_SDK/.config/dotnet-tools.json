@@ -2,8 +2,14 @@
   "version": 1,
   "isRoot": true,
   "tools": {
+    "csharpier": {
+      "version": "1.4.3",
+      "commands": [
+        "csharpier"
+      ]
+    },
     "dotnet-reportgenerator-globaltool": {
-      "version": "5.5.10",
+      "version": "5.6.3",
       "commands": [
         "reportgenerator"
       ],

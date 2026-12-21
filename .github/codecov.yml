@@ -1,0 +1,11 @@
+# Exclude generated C# source files from Codecov processing.
+ignore:
+  - "**/*.g.cs"
+
+# Tolerate small project-coverage drops caused by reformatting: joining or
+# splitting lines changes coverable line counts without changing real coverage.
+coverage:
+  status:
+    project:
+      default:
+        threshold: 0.1%
