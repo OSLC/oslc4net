@@ -27,8 +27,11 @@ public static class OSLC4NetConstants
     /// </summary>
     public const string INNER_URI_HEADER = "$X-OSLC4Net-GraphUriBase";
 
-    private static readonly IDictionary<string, object> _oslc4NetPropertySingleton =
-        new Dictionary<string, object>(0, StringComparer.Ordinal);
+    private static readonly IDictionary<string, object> _oslc4NetPropertySingleton = new Dictionary<
+        string,
+        object
+    >(0, StringComparer.Ordinal);
 
-    public static IDictionary<string, object> Oslc4NetPropertySingleton => _oslc4NetPropertySingleton;
+    public static IDictionary<string, object> Oslc4NetPropertySingleton =>
+        _oslc4NetPropertySingleton;
 }

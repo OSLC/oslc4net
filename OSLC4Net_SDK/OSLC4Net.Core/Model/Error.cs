@@ -3,8 +3,10 @@ using OSLC4Net.Core.Attribute;
 namespace OSLC4Net.Core.Model;
 
 [OslcNamespace(OslcConstants.OSLC_CORE_NAMESPACE)]
-[OslcResourceShape(Title = "OSLC Error Resource Shape",
-    Describes = new[] { OslcConstants.TYPE_ERROR })]
+[OslcResourceShape(
+    Title = "OSLC Error Resource Shape",
+    Describes = new[] { OslcConstants.TYPE_ERROR }
+)]
 public class Error
 {
     private ExtendedError extendedError;

@@ -20,8 +20,7 @@ namespace OSLC4Net.Core.Attribute;
 /// <summary>
 ///     OSLC Dialogs attribute
 /// </summary>
-[AttributeUsage(AttributeTargets.Method)
-]
+[AttributeUsage(AttributeTargets.Method)]
 public class OslcDialogs : System.Attribute
 {
     public OslcDialog[]? Value { get; }

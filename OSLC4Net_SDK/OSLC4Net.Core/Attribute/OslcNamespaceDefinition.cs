@@ -33,10 +33,7 @@ public class OslcNamespaceDefinition
      */
     public string Prefix { get; }
 
-    public OslcNamespaceDefinition(
-        string namespaceURI,
-        string prefix
-    )
+    public OslcNamespaceDefinition(string namespaceURI, string prefix)
     {
         NamespaceUri = namespaceURI;
         Prefix = prefix;

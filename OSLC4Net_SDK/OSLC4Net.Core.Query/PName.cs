@@ -22,5 +22,8 @@ public class PName
     public string Prefix { get; set; }
     public string LocalName { get; set; }
 
-    public override string ToString() { return Prefix + ':' + LocalName; }
+    public override string ToString()
+    {
+        return Prefix + ':' + LocalName;
+    }
 }

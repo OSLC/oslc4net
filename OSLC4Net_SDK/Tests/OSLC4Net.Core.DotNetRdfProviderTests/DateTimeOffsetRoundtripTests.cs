@@ -33,12 +33,14 @@ public sealed class DateTimeOffsetRoundtripTests
         string rdfXml = await RdfHelpers.SerializeAsync(
             formatter,
             resource,
-            OslcMediaType.ApplicationRdfXmlType);
+            OslcMediaType.ApplicationRdfXmlType
+        );
 
         ChangeRequest roundTripped = await RdfHelpers.DeserializeAsync<ChangeRequest>(
             formatter,
             rdfXml,
-            OslcMediaType.ApplicationRdfXmlType) ?? throw new InvalidOperationException();
+            OslcMediaType.ApplicationRdfXmlType
+        ) ?? throw new InvalidOperationException();
 
         await Assert.That(roundTripped.Created).IsNotNull();
         await Assert.That(roundTripped.Modified).IsNotNull();

@@ -32,32 +32,37 @@ public class OslcMediaType
     public const string X_OSLC_COMPACT_XML = "x-oslc-compact+xml";
     public const string APPLICATION_X_OSLC_COMPACT_XML = $"application/{X_OSLC_COMPACT_XML}";
 
-    public const string
-        X_OSLC_COMPACT_JSON =
-            "x-oslc-compact+json"; // TODO - Compact media type never defined in the OSLC spec for JSON
+    public const string X_OSLC_COMPACT_JSON = "x-oslc-compact+json"; // TODO - Compact media type never defined in the OSLC spec for JSON
 
     public const string APPLICATION_X_OSLC_COMPACT_JSON = "application" + "/" + X_OSLC_COMPACT_JSON;
     private static readonly MediaTypeHeaderValue _applicationRdfXmlType = new(APPLICATION_RDF_XML);
     private static readonly MediaTypeHeaderValue _applicationJsonLdType = new(APPLICATION_JSON_LD);
     private static readonly MediaTypeHeaderValue _textTurtleType = new(TEXT_TURTLE);
 
-    private static readonly MediaTypeHeaderValue _applicationXOslcCompactXmlType =
-        new(APPLICATION_X_OSLC_COMPACT_XML);
+    private static readonly MediaTypeHeaderValue _applicationXOslcCompactXmlType = new(
+        APPLICATION_X_OSLC_COMPACT_XML
+    );
 
-    private static readonly MediaTypeHeaderValue _applicationXOslcCompactJsonType =
-        new(APPLICATION_X_OSLC_COMPACT_JSON);
+    private static readonly MediaTypeHeaderValue _applicationXOslcCompactJsonType = new(
+        APPLICATION_X_OSLC_COMPACT_JSON
+    );
 
     public static MediaTypeHeaderValue ApplicationRdfXmlType => _applicationRdfXmlType;
     public static MediaTypeHeaderValue ApplicationJsonLdType => _applicationJsonLdType;
     public static MediaTypeHeaderValue TextTurtleType => _textTurtleType;
-    public static MediaTypeHeaderValue ApplicationXOslcCompactXmlType => _applicationXOslcCompactXmlType;
-    public static MediaTypeHeaderValue ApplicationXOslcCompactJsonType => _applicationXOslcCompactJsonType;
+    public static MediaTypeHeaderValue ApplicationXOslcCompactXmlType =>
+        _applicationXOslcCompactXmlType;
+    public static MediaTypeHeaderValue ApplicationXOslcCompactJsonType =>
+        _applicationXOslcCompactJsonType;
 
-    [Obsolete] public const string APPLICATION_JSON = "application/json";
+    [Obsolete]
+    public const string APPLICATION_JSON = "application/json";
 
-    [Obsolete] public const string APPLICATION_XML = "application/xml";
+    [Obsolete]
+    public const string APPLICATION_XML = "application/xml";
 
-    [Obsolete] public const string TEXT_XML = "text/xml";
+    [Obsolete]
+    public const string TEXT_XML = "text/xml";
 
     [Obsolete]
     private static readonly MediaTypeHeaderValue _applicationJsonType = new(APPLICATION_JSON);
@@ -65,12 +70,15 @@ public class OslcMediaType
     [Obsolete]
     private static readonly MediaTypeHeaderValue _applicationXmlType = new(APPLICATION_XML);
 
-    [Obsolete] private static readonly MediaTypeHeaderValue _textXmlType = new(TEXT_XML);
+    [Obsolete]
+    private static readonly MediaTypeHeaderValue _textXmlType = new(TEXT_XML);
 
-    [Obsolete] public static MediaTypeHeaderValue ApplicationJsonType => _applicationJsonType;
+    [Obsolete]
+    public static MediaTypeHeaderValue ApplicationJsonType => _applicationJsonType;
 
-    [Obsolete] public static MediaTypeHeaderValue ApplicationXmlType => _applicationXmlType;
+    [Obsolete]
+    public static MediaTypeHeaderValue ApplicationXmlType => _applicationXmlType;
 
-    [Obsolete] public static MediaTypeHeaderValue TextXmlType => _textXmlType;
-
+    [Obsolete]
+    public static MediaTypeHeaderValue TextXmlType => _textXmlType;
 }
