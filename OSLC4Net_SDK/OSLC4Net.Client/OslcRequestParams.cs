@@ -69,33 +69,36 @@ public sealed class OslcRequestParams
     /// <summary>
     /// Creates default request parameters.
     /// </summary>
-    public static OslcRequestParams Default => new()
-    {
-        AcceptHeader = DefaultAcceptHeader,
-        ContentType = DefaultContentType,
-        OslcCoreVersion = DefaultOslcCoreVersion
-    };
+    public static OslcRequestParams Default =>
+        new()
+        {
+            AcceptHeader = DefaultAcceptHeader,
+            ContentType = DefaultContentType,
+            OslcCoreVersion = DefaultOslcCoreVersion,
+        };
 
     /// <summary>
     /// Creates request parameters for RDF/XML only requests.
     /// Useful for root services discovery or legacy servers.
     /// </summary>
-    public static OslcRequestParams RdfXmlOnly => new()
-    {
-        AcceptHeader = OSLCConstants.CT_RDF,
-        ContentType = OSLCConstants.CT_RDF,
-        OslcCoreVersion = DefaultOslcCoreVersion
-    };
+    public static OslcRequestParams RdfXmlOnly =>
+        new()
+        {
+            AcceptHeader = OSLCConstants.CT_RDF,
+            ContentType = OSLCConstants.CT_RDF,
+            OslcCoreVersion = DefaultOslcCoreVersion,
+        };
 
     /// <summary>
     /// Creates request parameters for Turtle only requests.
     /// </summary>
-    public static OslcRequestParams TurtleOnly => new()
-    {
-        AcceptHeader = "text/turtle",
-        ContentType = "text/turtle",
-        OslcCoreVersion = DefaultOslcCoreVersion
-    };
+    public static OslcRequestParams TurtleOnly =>
+        new()
+        {
+            AcceptHeader = "text/turtle",
+            ContentType = "text/turtle",
+            OslcCoreVersion = DefaultOslcCoreVersion,
+        };
 
     /// <summary>
     /// Merges these parameters with overrides. Override values take precedence.
@@ -132,7 +135,7 @@ public sealed class OslcRequestParams
             AcceptHeader = overrides.AcceptHeader ?? AcceptHeader,
             ContentType = overrides.ContentType ?? ContentType,
             OslcCoreVersion = overrides.OslcCoreVersion ?? OslcCoreVersion,
-            CustomHeaders = mergedHeaders.Count > 0 ? mergedHeaders : null
+            CustomHeaders = mergedHeaders.Count > 0 ? mergedHeaders : null,
         };
     }
 
@@ -199,7 +202,7 @@ public sealed class OslcRequestParamsBuilder
             AcceptHeader = _acceptHeader,
             ContentType = _contentType,
             OslcCoreVersion = _oslcCoreVersion,
-            CustomHeaders = _customHeaders
+            CustomHeaders = _customHeaders,
         };
     }
 }

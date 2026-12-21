@@ -21,8 +21,12 @@ public class OslcRequestParamsTests
     {
         var defaultParams = OslcRequestParams.Default;
 
-        await Assert.That(defaultParams.AcceptHeader).IsEqualTo(OslcRequestParams.DefaultAcceptHeader);
-        await Assert.That(defaultParams.ContentType).IsEqualTo(OslcRequestParams.DefaultContentType);
+        await Assert
+            .That(defaultParams.AcceptHeader)
+            .IsEqualTo(OslcRequestParams.DefaultAcceptHeader);
+        await Assert
+            .That(defaultParams.ContentType)
+            .IsEqualTo(OslcRequestParams.DefaultContentType);
         await Assert.That(defaultParams.OslcCoreVersion).IsEqualTo("2.0");
         await Assert.That(defaultParams.CustomHeaders).IsNull();
     }
@@ -64,7 +68,7 @@ public class OslcRequestParamsTests
         var overrides = new OslcRequestParams
         {
             AcceptHeader = "custom/accept",
-            ContentType = null // Should keep original
+            ContentType = null, // Should keep original
         };
 
         var result = original.Merge(overrides);
@@ -83,16 +87,16 @@ public class OslcRequestParamsTests
             CustomHeaders = new Dictionary<string, string>
             {
                 { "Header1", "Value1" },
-                { "Header2", "Value2" }
-            }
+                { "Header2", "Value2" },
+            },
         };
         var overrides = new OslcRequestParams
         {
             CustomHeaders = new Dictionary<string, string>
             {
                 { "Header2", "OverriddenValue2" },
-                { "Header3", "Value3" }
-            }
+                { "Header3", "Value3" },
+            },
         };
 
         var result = original.Merge(overrides);
@@ -107,7 +111,8 @@ public class OslcRequestParamsTests
     [Test]
     public async Task Builder_CreatesParamsCorrectly()
     {
-        var params1 = OslcRequestParams.Builder()
+        var params1 = OslcRequestParams
+            .Builder()
             .WithAccept("custom/accept")
             .WithContentType("custom/content")
             .WithOslcCoreVersion("3.0")
@@ -124,7 +129,8 @@ public class OslcRequestParamsTests
     [Test]
     public async Task Builder_WithMultipleHeaders_AddsAll()
     {
-        var params1 = OslcRequestParams.Builder()
+        var params1 = OslcRequestParams
+            .Builder()
             .WithHeader("Header1", "Value1")
             .WithHeader("Header2", "Value2")
             .Build();

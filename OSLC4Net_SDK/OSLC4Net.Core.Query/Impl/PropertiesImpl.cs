@@ -1,5 +1,6 @@
 /*******************************************************************************
  * Copyright (c) 2013 IBM Corporation.
+ * Copyright (c) 2026 Andrii Berezovskyi and OSLC4Net contributors.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v1.0
@@ -23,11 +24,7 @@ namespace OSLC4Net.Core.Query.Impl;
 /// </summary>
 internal class PropertiesImpl : Properties
 {
-    public
-    PropertiesImpl(
-        CommonTree tree,
-        IDictionary<string, string> prefixMap
-    )
+    public PropertiesImpl(CommonTree tree, IDictionary<string, string> prefixMap)
     {
         this.tree = tree;
         this.prefixMap = prefixMap;
@@ -38,8 +35,7 @@ internal class PropertiesImpl : Properties
      * Construct a {@link Properties} proxy that has a single
      * {@link Wildcard} child
      */
-    public
-    PropertiesImpl()
+    public PropertiesImpl()
     {
         this.tree = null;
         this.prefixMap = null;
@@ -77,17 +73,24 @@ internal class PropertiesImpl : Properties
      *
      * @return the resulting property list
      */
-    internal static IList<Property>
-    CreateChildren(
+    internal static IList<Property> CreateChildren(
         CommonTree tree,
         IDictionary<string, string> prefixMap
     )
     {
-        var treeChildren = tree.Children;
+        if (tree?.Children is not { } treeChildren)
+        {
+            throw new ParseException("Invalid property expression.");
+        }
+
         IList<Property> children = new List<Property>(treeChildren.Count);
 
         foreach (CommonTree treeChild in treeChildren)
         {
+            if (treeChild is null || treeChild.Token is null)
+            {
+                throw new ParseException("Invalid property expression.");
+            }
 
             Property property;
 
@@ -97,11 +100,28 @@ internal class PropertiesImpl : Properties
                     property = (Property)new WildcardImpl();
                     break;
                 case OslcSelectParser.PREFIXED_NAME:
-                    property = (Property)new PropertyImpl((CommonTree)treeChild.GetChild(0),
-                                                          PropertyType.IDENTIFIER, prefixMap, false);
+                    if (
+                        treeChild.GetChild(0) is not CommonTree propertyName
+                        || propertyName.Token is null
+                    )
+                    {
+                        throw new ParseException("Invalid property expression.");
+                    }
+
+                    property = (Property)
+                        new PropertyImpl(propertyName, PropertyType.IDENTIFIER, prefixMap, false);
                     break;
                 default:
                 case OslcSelectParser.NESTED_PROPERTIES:
+                    if (
+                        treeChild.GetChild(0) is not CommonTree nestedProperty
+                        || nestedProperty.Token is null
+                        || treeChild.GetChild(1) is not CommonTree nestedProperties
+                    )
+                    {
+                        throw new ParseException("Invalid property expression.");
+                    }
+
                     property = (Property)new NestedPropertyImpl(treeChild, prefixMap);
                     break;
             }
@@ -122,17 +142,12 @@ internal class PropertiesImpl : Properties
      *
      * @return the builder representation of the property list
      */
-    internal static StringBuilder
-    ChildrenToString(
-        StringBuilder builder,
-        IList<Property> children
-    )
+    internal static StringBuilder ChildrenToString(StringBuilder builder, IList<Property> children)
     {
         var first = true;
 
         foreach (var property in children)
         {
-
             if (first)
             {
                 first = false;

@@ -42,8 +42,12 @@ public class OslcClientTests
         var client = new OslcClient(LoggerFactory.CreateLogger<OslcClient>());
 
         await Assert.That(client.DefaultRequestParams).IsNotNull();
-        await Assert.That(client.DefaultRequestParams.AcceptHeader).IsEqualTo(OslcRequestParams.DefaultAcceptHeader);
-        await Assert.That(client.DefaultRequestParams.ContentType).IsEqualTo(OslcRequestParams.DefaultContentType);
+        await Assert
+            .That(client.DefaultRequestParams.AcceptHeader)
+            .IsEqualTo(OslcRequestParams.DefaultAcceptHeader);
+        await Assert
+            .That(client.DefaultRequestParams.ContentType)
+            .IsEqualTo(OslcRequestParams.DefaultContentType);
 
         client.Dispose();
     }
@@ -55,7 +59,7 @@ public class OslcClientTests
         {
             AcceptHeader = "custom/accept",
             ContentType = "custom/content",
-            OslcCoreVersion = "3.0"
+            OslcCoreVersion = "3.0",
         };
 
         var client = new OslcClient(LoggerFactory.CreateLogger<OslcClient>(), customParams);
@@ -70,10 +74,7 @@ public class OslcClientTests
     [Test]
     public async Task OslcClient_ForBasicAuth_WithCustomRequestParams_UsesProvidedParams()
     {
-        var customParams = new OslcRequestParams
-        {
-            AcceptHeader = "application/rdf+xml"
-        };
+        var customParams = new OslcRequestParams { AcceptHeader = "application/rdf+xml" };
 
         var client = OslcClient.ForBasicAuth(
             "testuser",
@@ -83,7 +84,9 @@ public class OslcClientTests
             customParams
         );
 
-        await Assert.That(client.DefaultRequestParams.AcceptHeader).IsEqualTo("application/rdf+xml");
+        await Assert
+            .That(client.DefaultRequestParams.AcceptHeader)
+            .IsEqualTo("application/rdf+xml");
 
         client.Dispose();
     }
@@ -170,42 +173,50 @@ public class OslcClientTests
         string? capturedOslcVersionHeader = null;
         string? capturedCustomHeader = null;
 
-        var handler = new FakeHttpMessageHandler((req, ct) =>
-        {
-            // Capture headers from the request
-            if (req.Headers.TryGetValues("Accept", out var acceptValues))
+        var handler = new FakeHttpMessageHandler(
+            (req, ct) =>
             {
-                capturedAcceptHeader = string.Join(", ", acceptValues);
-            }
-            if (req.Headers.TryGetValues("OSLC-Core-Version", out var oslcValues))
-            {
-                capturedOslcVersionHeader = string.Join(", ", oslcValues);
-            }
-            if (req.Headers.TryGetValues("X-Custom-Header", out var customValues))
-            {
-                capturedCustomHeader = string.Join(", ", customValues);
-            }
+                // Capture headers from the request
+                if (req.Headers.TryGetValues("Accept", out var acceptValues))
+                {
+                    capturedAcceptHeader = string.Join(", ", acceptValues);
+                }
+                if (req.Headers.TryGetValues("OSLC-Core-Version", out var oslcValues))
+                {
+                    capturedOslcVersionHeader = string.Join(", ", oslcValues);
+                }
+                if (req.Headers.TryGetValues("X-Custom-Header", out var customValues))
+                {
+                    capturedCustomHeader = string.Join(", ", customValues);
+                }
 
-            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
-            {
-                Content = new StringContent("<rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\"></rdf:RDF>",
-                    Encoding.UTF8, "application/rdf+xml"),
-                RequestMessage = req
-            });
-        });
+                return Task.FromResult(
+                    new HttpResponseMessage(HttpStatusCode.OK)
+                    {
+                        Content = new StringContent(
+                            "<rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\"></rdf:RDF>",
+                            Encoding.UTF8,
+                            "application/rdf+xml"
+                        ),
+                        RequestMessage = req,
+                    }
+                );
+            }
+        );
 
         var httpClient = new HttpClient(handler);
         var customParams = new OslcRequestParams
         {
             AcceptHeader = "application/rdf+xml",
             OslcCoreVersion = "2.0",
-            CustomHeaders = new Dictionary<string, string>
-            {
-                { "X-Custom-Header", "CustomValue" }
-            }
+            CustomHeaders = new Dictionary<string, string> { { "X-Custom-Header", "CustomValue" } },
         };
 
-        var client = new OslcClient(httpClient, LoggerFactory.CreateLogger<OslcClient>(), customParams);
+        var client = new OslcClient(
+            httpClient,
+            LoggerFactory.CreateLogger<OslcClient>(),
+            customParams
+        );
 
         await client.GetResourceRawAsync("http://example.com/resource");
 
@@ -219,33 +230,38 @@ public class OslcClientTests
     {
         string? capturedAcceptHeader = null;
 
-        var handler = new FakeHttpMessageHandler((req, ct) =>
-        {
-            if (req.Headers.TryGetValues("Accept", out var acceptValues))
+        var handler = new FakeHttpMessageHandler(
+            (req, ct) =>
             {
-                capturedAcceptHeader = string.Join(", ", acceptValues);
-            }
+                if (req.Headers.TryGetValues("Accept", out var acceptValues))
+                {
+                    capturedAcceptHeader = string.Join(", ", acceptValues);
+                }
 
-            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
-            {
-                Content = new StringContent("<rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\"></rdf:RDF>",
-                    Encoding.UTF8, "application/rdf+xml"),
-                RequestMessage = req
-            });
-        });
+                return Task.FromResult(
+                    new HttpResponseMessage(HttpStatusCode.OK)
+                    {
+                        Content = new StringContent(
+                            "<rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\"></rdf:RDF>",
+                            Encoding.UTF8,
+                            "application/rdf+xml"
+                        ),
+                        RequestMessage = req,
+                    }
+                );
+            }
+        );
 
         var httpClient = new HttpClient(handler);
-        var defaultParams = new OslcRequestParams
-        {
-            AcceptHeader = "application/rdf+xml"
-        };
+        var defaultParams = new OslcRequestParams { AcceptHeader = "application/rdf+xml" };
 
-        var client = new OslcClient(httpClient, LoggerFactory.CreateLogger<OslcClient>(), defaultParams);
+        var client = new OslcClient(
+            httpClient,
+            LoggerFactory.CreateLogger<OslcClient>(),
+            defaultParams
+        );
 
-        var overrideParams = new OslcRequestParams
-        {
-            AcceptHeader = "text/turtle"
-        };
+        var overrideParams = new OslcRequestParams { AcceptHeader = "text/turtle" };
 
         await client.GetResourceRawAsync("http://example.com/resource", null, overrideParams);
 
@@ -264,6 +280,8 @@ public class OslcClientTests
         var client = new OslcClient(httpClient, LoggerFactory.CreateLogger<OslcClient>());
 
         await Assert.That(client.GetHttpClient()).IsEqualTo(httpClient);
-        await Assert.That(client.GetHttpClient().DefaultRequestHeaders.Contains("X-Pre-Configured")).IsTrue();
+        await Assert
+            .That(client.GetHttpClient().DefaultRequestHeaders.Contains("X-Pre-Configured"))
+            .IsTrue();
     }
 }
