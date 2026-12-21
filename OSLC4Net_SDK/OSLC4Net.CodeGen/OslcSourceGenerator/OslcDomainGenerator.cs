@@ -56,59 +56,56 @@ public sealed class OslcDomainGenerator : IIncrementalGenerator
             ImmutableArray<AdditionalText> RdfFiles
         )> combined = targets.Collect().Combine(rdfFiles);
 
-        context.RegisterSourceOutput(
-            combined,
-            static (sourceProductionContext, input) =>
+        context.RegisterSourceOutput(combined, static (sourceProductionContext, input) =>
+        {
+            if (input.Targets.IsDefaultOrEmpty)
             {
-                if (input.Targets.IsDefaultOrEmpty)
+                return;
+            }
+
+            Graph graph = Graph.Load(input.RdfFiles, sourceProductionContext.CancellationToken);
+            List<GenerationTarget> concreteTargets = MergePartialTargets(
+                input.Targets.OfType<GenerationTarget>()
+            );
+            Dictionary<GenerationTarget, Shape> shapesByTarget = BuildShapeMap(
+                concreteTargets,
+                graph
+            );
+            Dictionary<string, GenerationTarget> resourceTypesByUri = BuildResourceTypeMap(
+                shapesByTarget
+            );
+            Dictionary<string, HashSet<string>> propertyNameCollisions =
+                BuildPropertyNameCollisions(shapesByTarget, graph, resourceTypesByUri);
+
+            foreach (GenerationTarget target in concreteTargets)
+            {
+                if (target.VocabularyUri is not null)
                 {
-                    return;
+                    sourceProductionContext.AddSource(
+                        $"{target.Namespace}.{target.TypeName}.Vocabulary.g.cs",
+                        SourceText.From(GenerateVocabulary(target, graph), Encoding.UTF8)
+                    );
                 }
 
-                Graph graph = Graph.Load(input.RdfFiles, sourceProductionContext.CancellationToken);
-                List<GenerationTarget> concreteTargets = MergePartialTargets(
-                    input.Targets.OfType<GenerationTarget>()
-                );
-                Dictionary<GenerationTarget, Shape> shapesByTarget = BuildShapeMap(
-                    concreteTargets,
-                    graph
-                );
-                Dictionary<string, GenerationTarget> resourceTypesByUri = BuildResourceTypeMap(
-                    shapesByTarget
-                );
-                Dictionary<string, HashSet<string>> propertyNameCollisions =
-                    BuildPropertyNameCollisions(shapesByTarget, graph, resourceTypesByUri);
-
-                foreach (GenerationTarget target in concreteTargets)
+                if (target.ShapeUri is not null)
                 {
-                    if (target.VocabularyUri is not null)
+                    string? source = GenerateShape(
+                        target,
+                        shapesByTarget[target],
+                        graph,
+                        resourceTypesByUri,
+                        propertyNameCollisions
+                    );
+                    if (source is not null)
                     {
                         sourceProductionContext.AddSource(
-                            $"{target.Namespace}.{target.TypeName}.Vocabulary.g.cs",
-                            SourceText.From(GenerateVocabulary(target, graph), Encoding.UTF8)
+                            $"{target.Namespace}.{target.TypeName}.Shape.g.cs",
+                            SourceText.From(source, Encoding.UTF8)
                         );
-                    }
-
-                    if (target.ShapeUri is not null)
-                    {
-                        string? source = GenerateShape(
-                            target,
-                            shapesByTarget[target],
-                            graph,
-                            resourceTypesByUri,
-                            propertyNameCollisions
-                        );
-                        if (source is not null)
-                        {
-                            sourceProductionContext.AddSource(
-                                $"{target.Namespace}.{target.TypeName}.Shape.g.cs",
-                                SourceText.From(source, Encoding.UTF8)
-                            );
-                        }
                     }
                 }
             }
-        );
+        });
     }
 
     private static List<GenerationTarget> MergePartialTargets(IEnumerable<GenerationTarget> targets)
@@ -483,8 +480,7 @@ public sealed class OslcDomainGenerator : IIncrementalGenerator
     private static string GenerateVocabulary(GenerationTarget target, Graph graph)
     {
         string namespaceUri = target.VocabularyUri!;
-        string prefix =
-            target.VocabularyPrefix
+        string prefix = target.VocabularyPrefix
             ?? FirstValue(graph.Objects(namespaceUri, Vann + "preferredNamespacePrefix"))
             ?? DefaultPrefix(target.TypeName);
         List<string> classes = graph
@@ -1632,12 +1628,11 @@ public sealed class OslcDomainGenerator : IIncrementalGenerator
             var shape = new Shape
             {
                 IsShaclNodeShape = isShaclNodeShape,
-                Title =
-                    FirstValue(
-                        graph
-                            .Objects(shapeUri, DcTerms + "title")
-                            .Where(static node => node.Language is null)
-                    )
+                Title = FirstValue(
+                    graph
+                        .Objects(shapeUri, DcTerms + "title")
+                        .Where(static node => node.Language is null)
+                )
                     ?? FirstValue(graph.Objects(shapeUri, DcTerms + "title"))
                     ?? FirstPlainValue(graph.Objects(shapeUri, Rdfs + "label")),
             };
@@ -1760,12 +1755,11 @@ public sealed class OslcDomainGenerator : IIncrementalGenerator
                 Occurs = FirstValue(graph.Objects(node, Core + "occurs")),
                 ReadOnlyText = FirstValue(graph.Objects(node, Core + "readOnly")),
                 Representation = FirstValue(graph.Objects(node, Core + "representation")),
-                Title =
-                    FirstValue(
-                        graph
-                            .Objects(node, DcTerms + "title")
-                            .Where(static title => title.Language is null)
-                    ) ?? FirstValue(graph.Objects(node, DcTerms + "title")),
+                Title = FirstValue(
+                    graph
+                        .Objects(node, DcTerms + "title")
+                        .Where(static title => title.Language is null)
+                ) ?? FirstValue(graph.Objects(node, DcTerms + "title")),
                 ValueType = FirstValue(graph.Objects(node, Core + "valueType")),
             };
 
@@ -1796,8 +1790,7 @@ public sealed class OslcDomainGenerator : IIncrementalGenerator
             {
                 Name = name,
                 PropertyDefinition = pathUri,
-                Description =
-                    FirstPlainValue(graph.Objects(node, Sh + "description"))
+                Description = FirstPlainValue(graph.Objects(node, Sh + "description"))
                     ?? VocabularyDescription(pathUri, graph),
                 Occurs = ShaclOccurs(
                     FirstValue(graph.Objects(node, Sh + "minCount")),
@@ -1806,8 +1799,7 @@ public sealed class OslcDomainGenerator : IIncrementalGenerator
                 Representation = ShaclRepresentation(
                     FirstValue(graph.Objects(node, Sh + "nodeKind"))
                 ),
-                Title =
-                    FirstPlainValue(graph.Objects(node, Sh + "name"))
+                Title = FirstPlainValue(graph.Objects(node, Sh + "name"))
                     ?? FirstPlainValue(graph.Objects(pathUri, Rdfs + "label"))
                     ?? name,
                 ValueType = ShaclValueType(
