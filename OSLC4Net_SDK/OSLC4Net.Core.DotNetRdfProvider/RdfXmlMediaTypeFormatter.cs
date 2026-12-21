@@ -429,8 +429,8 @@ public class RdfXmlMediaTypeFormatter : MediaTypeFormatter
                 OSLC4NetConstants.INNER_URI_HEADER,
                 out var shuttleRequestUri
             );
-            graph.BaseUri =
-                shuttleRequestUri?.SingleOrDefault()?.ToSafeUri() ?? httpRequest?.RequestUri;
+            graph.BaseUri = shuttleRequestUri?.SingleOrDefault()?.ToSafeUri()
+                ?? httpRequest?.RequestUri;
             var encodingHeader = content.Headers.ContentEncoding.SingleOrDefault();
             var streamEncoding = Encoding.UTF8;
             if (encodingHeader is not null)
