@@ -4,7 +4,7 @@
     <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
   </PropertyGroup>
   <PropertyGroup>
-    <AspireVersion>17.0.0</AspireVersion>
+    <AspireVersion>17.0.2</AspireVersion>
     <DotNetRdfVersion>3.5.2</DotNetRdfVersion>
     <!-- Update the dotnet-runtime-deps group when adding packages that use this variable. -->
     <DotnetRuntimeVersion>10.0.15</DotnetRuntimeVersion>

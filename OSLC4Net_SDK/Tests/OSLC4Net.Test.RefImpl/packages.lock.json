@@ -4,13 +4,13 @@
     "net10.0": {
       "Aspire.Hosting.Testing": {
         "type": "Direct",
-        "requested": "[17.0.0, )",
-        "resolved": "17.0.0",
-        "contentHash": "Eb/fLli2AboFOg5rRLkx9GnMQFlMRocYDyc0c3T8mBD+IS54yXTlVKY9KEZiFuaBrfBjXkV1XNxoNZoC/vid1A==",
+        "requested": "[17.0.2, )",
+        "resolved": "17.0.2",
+        "contentHash": "2W2jNmizSt4z89+68ocXfYmAKETCDfztPSGjSfh6tboC8StC1LtveZKbOjfxt9PAi0WDa3GtR/OIPQdPEG3AWQ==",
         "dependencies": {
           "AspNetCore.HealthChecks.Uris": "9.0.0",
-          "Aspire.Hosting": "17.0.0",
-          "Aspire.Hosting.AppHost": "17.0.0",
+          "Aspire.Hosting": "17.0.2",
+          "Aspire.Hosting.AppHost": "17.0.2",
           "Google.Protobuf": "3.36.1",
           "Grpc.AspNetCore": "2.83.0",
           "Grpc.Net.ClientFactory": "2.83.0",
@@ -105,28 +105,28 @@
       },
       "Aspire.Dashboard.Sdk.linux-arm64": {
         "type": "Transitive",
-        "resolved": "17.0.0",
-        "contentHash": "QYIZRvcF/f5M1VNOmSYrGRfQXKH+fObiBA62b7s3vooWMMEyFR6xTi4naUnehubo3lQTf9EgXuRriOnl8+abaQ=="
+        "resolved": "17.0.2",
+        "contentHash": "eH8B4bMZWmNa5tGTU5gC86xGbsSOapZV1g+P9mQmkTyYnS9+kllAc31O/7xFp3xtkEzmPU5S7bWSkGx2wAienA=="
       },
       "Aspire.Dashboard.Sdk.linux-x64": {
         "type": "Transitive",
-        "resolved": "17.0.0",
-        "contentHash": "metuOUHRCPH+WxUj2gP82TDuDEBpJlGBtFBM6qXdyI/4A7yXx3Uu22jzbg7lfmyH7eI1TJ7F7HVInrVUvllSbQ=="
+        "resolved": "17.0.2",
+        "contentHash": "DDwEeC9yzhKvGTWjYl3taTB/UqMJlK6bI9CTt72YLWolTAkeodliyNrTbJ0sZHzfQhG9L/K47SIuCD2FCgYvog=="
       },
       "Aspire.Dashboard.Sdk.osx-arm64": {
         "type": "Transitive",
-        "resolved": "17.0.0",
-        "contentHash": "Rd9yeFM4H9oxzA+CLRMVzofeMdzmKdLF0kPES0WLlSnM7XyjGeVqVCPRiZNQa59BxcBVhQqXtH3NsxBG+eeJEw=="
+        "resolved": "17.0.2",
+        "contentHash": "cbMZ6yFAJOlqgDhaqu1Bdp6EwkwbRJ4dBROiMqD8B6adNkGJJF6WuKRQ/c3CZfEf7VmMrcIgwTbG2dCWq7zSCg=="
       },
       "Aspire.Dashboard.Sdk.win-x64": {
         "type": "Transitive",
-        "resolved": "17.0.0",
-        "contentHash": "XsPgN4N/e3DGjfMkRruXDpsGXOofKnTYAN5i1HJb85MU2dQ0w8dl9Fw3FIJhAfhYPZj+pKr3Yi0BGajocCsdqg=="
+        "resolved": "17.0.2",
+        "contentHash": "gmS55Jb4kVAW3pvu8jUXzM/r+Jn0cPzwAKYlaky/UQs8I3uhxHa5E1k/O10UpZMMVWkoiAHrMDCgtXIUupqdUQ=="
       },
       "Aspire.Hosting": {
         "type": "Transitive",
-        "resolved": "17.0.0",
-        "contentHash": "Yk+rWXPLZ195FQFs2OWrGLBdvtzKiG6Y6HYlE2pxppLaoKdbv+GZe18Ez/1L0YbSRzAcuYI5342+CG5mYFirPg==",
+        "resolved": "17.0.2",
+        "contentHash": "vmQe+EiHLXlGOE99gzJApgR/Z6XrZNq4hFiMAkRvFPlkDRVnCpal/ENHrHP7bL8+eXrqYC6MSNzdAl4hsrEJHA==",
         "dependencies": {
           "AspNetCore.HealthChecks.Uris": "9.0.0",
           "Google.Protobuf": "3.36.1",
@@ -162,11 +162,11 @@
       },
       "Aspire.Hosting.AppHost": {
         "type": "Transitive",
-        "resolved": "17.0.0",
-        "contentHash": "LbLxTi7CLuF5QSDQqQqdZpkqhB1EpxPf+VMpHKOPYJBeFiIBX3opriAuJZsmjiaY3gXGMk4sJwXiNLRAUXZr3w==",
+        "resolved": "17.0.2",
+        "contentHash": "AWsfrM9rmWuErYmfoY33I4XODExAAvzmJUfLiuCQMa+N5KiKBQ2QlpYVf01LU0kB5klhGgpEfUpgNJIii2svgg==",
         "dependencies": {
           "AspNetCore.HealthChecks.Uris": "9.0.0",
-          "Aspire.Hosting": "17.0.0",
+          "Aspire.Hosting": "17.0.2",
           "Google.Protobuf": "3.36.1",
           "Grpc.AspNetCore": "2.83.0",
           "Grpc.Net.ClientFactory": "2.83.0",
@@ -200,23 +200,23 @@
       },
       "Aspire.Hosting.Orchestration.linux-arm64": {
         "type": "Transitive",
-        "resolved": "17.0.0",
-        "contentHash": "JszopMRt8XKUBOXF/fSL5JO2M1/leO5Qh5vXY0Isbk4gk9wEuptVAtnnsoKBBGCvCjydfqM0XdspceqRn7uoJQ=="
+        "resolved": "17.0.2",
+        "contentHash": "YMbMNa63ctcBwCmUZZAZzXv7SJYCLVc3dMMIfeK4y1iMcBKkkzrQj1C0nhvjRVUF7+Upwe1f0SyyQoWD0HFq6A=="
       },
       "Aspire.Hosting.Orchestration.linux-x64": {
         "type": "Transitive",
-        "resolved": "17.0.0",
-        "contentHash": "NTcgUplUzUFBlro7DxbJmB82QE5popOJqO2NvVqdAwnD8x7JvmM0jR1/b9DeNupePkBwYbyQYBQ4ar2qLgjptA=="
+        "resolved": "17.0.2",
+        "contentHash": "qBC/QgqR2msc2M7cQrSBOfA92JHI9f+j9il39WvahtIDQ2HuVceVnEtUgW7b6kM0Qgtwqae2QNwFtIfqhLMn7w=="
       },
       "Aspire.Hosting.Orchestration.osx-arm64": {
         "type": "Transitive",
-        "resolved": "17.0.0",
-        "contentHash": "mkoFKsUkB1Y+Lpd4oN5SeBa3qSeK2C8uyauzYKi9Ufh47TR/Ltm9QpyNs+yiaEa06cofj4PLQ6/VVXDueDnoxA=="
+        "resolved": "17.0.2",
+        "contentHash": "UwtJo7i9idosgf0eJfegzNL6JQUWvu5N6WeUwCDnheEsG08MU1m6S+lq2IHuvYKJ/rDg9XY74tUvFCi94noW4g=="
       },
       "Aspire.Hosting.Orchestration.win-x64": {
         "type": "Transitive",
-        "resolved": "17.0.0",
-        "contentHash": "r+ha0AT3O17oP4XeiC0Kd5WHxfhk2P1oNW+unKxEkn8EfTcbuoEAutCSK5rYB2QAgdZse7hZISCuLdVye9Kq6Q=="
+        "resolved": "17.0.2",
+        "contentHash": "Bg9o803dRO5Quw+DFwjqV/8ZHHRv6/J/orGpxedUSObaLSVFGHMoKpKFhz0VjhQjSAZ/x76Y2Kg/8Ef80atNvw=="
       },
       "AspNetCore.HealthChecks.Uris": {
         "type": "Transitive",
@@ -1025,15 +1025,15 @@
       "oslc4net.test.aspirehost": {
         "type": "Project",
         "dependencies": {
-          "Aspire.Dashboard.Sdk.linux-arm64": "[17.0.0, )",
-          "Aspire.Dashboard.Sdk.linux-x64": "[17.0.0, )",
-          "Aspire.Dashboard.Sdk.osx-arm64": "[17.0.0, )",
-          "Aspire.Dashboard.Sdk.win-x64": "[17.0.0, )",
-          "Aspire.Hosting.AppHost": "[17.0.0, )",
-          "Aspire.Hosting.Orchestration.linux-arm64": "[17.0.0, )",
-          "Aspire.Hosting.Orchestration.linux-x64": "[17.0.0, )",
-          "Aspire.Hosting.Orchestration.osx-arm64": "[17.0.0, )",
-          "Aspire.Hosting.Orchestration.win-x64": "[17.0.0, )"
+          "Aspire.Dashboard.Sdk.linux-arm64": "[17.0.2, )",
+          "Aspire.Dashboard.Sdk.linux-x64": "[17.0.2, )",
+          "Aspire.Dashboard.Sdk.osx-arm64": "[17.0.2, )",
+          "Aspire.Dashboard.Sdk.win-x64": "[17.0.2, )",
+          "Aspire.Hosting.AppHost": "[17.0.2, )",
+          "Aspire.Hosting.Orchestration.linux-arm64": "[17.0.2, )",
+          "Aspire.Hosting.Orchestration.linux-x64": "[17.0.2, )",
+          "Aspire.Hosting.Orchestration.osx-arm64": "[17.0.2, )",
+          "Aspire.Hosting.Orchestration.win-x64": "[17.0.2, )"
         }
       },
       "AngleSharp": {
