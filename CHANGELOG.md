@@ -18,6 +18,8 @@ No security updates are included in this release.
 ### Added
 
 - `OslcQuery.SubmitPost()` now submits form-encoded OSLC queries over HTTP POST.
+- ⚡️ `OslcQuery.SubmitAsync<T>()` method that returns `IAsyncEnumerable<T>` for lazy, async iteration over OSLC query results with automatic pagination handling.
+- `OslcQueryResult.NextPageAsync()` method for async retrieval of the next page of query results.
 - `RootServicesHelper` now resolves OSLC Root Services documents from direct `/rootservices` or `/rootservices.xml` URIs, the standard `/.well-known/oslc/rootservices.xml` location, and the legacy relative `/rootservices` fallback.
 - ⚡️ The IBM Jazz ERM (also known as Doors NG), ETM, and EWM samples now target .NET 10 and have been tested against Jazz.net. Run them with `OSLC4Net_SDK\Examples\scripts\test-jazz_net.ps1`.
 - Added an opt-in SharpFuzz harness for the OSLC query parsers under `OSLC4Net_SDK/Tests/OSLC4Net.Fuzzing`, with a 90-second CI smoke run and weekly or manually triggered extended campaigns.

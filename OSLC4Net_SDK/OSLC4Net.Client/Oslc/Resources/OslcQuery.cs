@@ -1,6 +1,6 @@
 /*******************************************************************************
  * Copyright (c) 2013 IBM Corporation.
- * Copyright (c) 2026 Andrii Berezovskyi and OSLC4Net contributors.
+ * Copyright (c) 2024 Andrii Berezovskyi and OSLC4Net contributors.
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v1.0
@@ -16,6 +16,7 @@
 
 using System.Globalization;
 using System.Net.Http.Headers;
+using System.Runtime.CompilerServices;
 using System.Text;
 using OSLC4Net.Core.DotNetRdfProvider;
 
@@ -251,6 +252,40 @@ public class OslcQuery
             await GetPostResponseRawAsync().ConfigureAwait(false),
             _rdfHelper
         );
+    }
+
+    /// <summary>
+    ///     Execute the OSLC query asynchronously and return all results as an async enumerable.
+    ///     Pagination is handled internally and lazily - pages are only fetched as needed.
+    /// </summary>
+    /// <typeparam name="T">The type of OSLC resource to return</typeparam>
+    /// <param name="cancellationToken">Optional cancellation token</param>
+    /// <returns>An async enumerable of all query results across all pages</returns>
+    public async IAsyncEnumerable<T> SubmitAsync<T>(
+        [EnumeratorCancellation] CancellationToken cancellationToken = default
+    )
+    {
+        OslcQueryResult? currentResult = await Submit().ConfigureAwait(false);
+
+        while (currentResult != null)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+
+            foreach (var member in currentResult.GetMembers<T>())
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                yield return member;
+            }
+
+            if (currentResult.MoveNext())
+            {
+                currentResult = await currentResult.NextPageAsync().ConfigureAwait(false);
+            }
+            else
+            {
+                currentResult = null;
+            }
+        }
     }
 
     internal Task<HttpResponseMessage> GetResponseRawAsync()
