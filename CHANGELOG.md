@@ -17,19 +17,23 @@ No security updates are included in this release.
 
 ### Added
 
-- `OslcQuery.SubmitPost()` now submits form-encoded OSLC queries over HTTP POST.
-- `RootServicesHelper` now resolves OSLC Root Services documents from direct `/rootservices` or `/rootservices.xml` URIs, the standard `/.well-known/oslc/rootservices.xml` location, and the legacy relative `/rootservices` fallback.
-- ⚡️ The IBM Jazz ERM (also known as Doors NG), ETM, and EWM samples now target .NET 10 and have been tested against Jazz.net. Run them with `OSLC4Net_SDK\Examples\scripts\test-jazz_net.ps1`.
+- ⚡️ `OslcRequestParams` class for configuring request options (media types, headers, OSLC Core version). Parameters can be pre-set in the library, set in the `OslcClient` constructor, or overridden on a per-request basis.
+- ⚡️ Graph accumulation mode in `OslcClient` via `EnableGraphAccumulation()` - useful for the initial discovery phase to accumulate all service provider information in a single graph.
+- `OslcQuery.SubmitPost()` submits form-encoded OSLC queries over HTTP POST.
+- `RootServicesHelper` was added to assist with processing OSLC Root Services documents. It can help with direct lookups (as long as your URI ends with `/rootservices` or `/rootservices.xml`), can look up a standard `/.well-known/oslc/rootservices.xml` location, or fall back to appending `/rootservices` for legacy systems.
+- New overloads for `GetResourceAsync` and `CreateResourceAsync` accepting `OslcRequestParams` for per-request parameter customization.
+- ⚡️Samples for IBM Jazz ERM (aka Doors NG), ETM, and EWM were migrated to .NET 10 and tested against Jazz.net. You can run them yourself using `OSLC4Net_SDK\Examples\scripts\test-jazz_net.ps1`.
 - Added an opt-in SharpFuzz harness for the OSLC query parsers under `OSLC4Net_SDK/Tests/OSLC4Net.Fuzzing`, with a 90-second CI smoke run and weekly or manually triggered extended campaigns.
 
 
 ### Changed
 
-- `OSLC4Net.Core` now requires .NET 10 to use the `[Experimental]` annotation.
-- `OSLC4Net.Client` now requires .NET 10.
-- ❗️ `SignedByteNode` now maps `xsd:byte` to C# `sbyte` (signed byte) instead of `byte`.
-- 👉 Core `Property` no longer implements `IComparable<T>` because it is mutable. Use `PropertyNameComparer` to sort properties by name.
-  - Code that creates `Property` collections must prevent duplicates, including collections in `AutomationPlan`.
+- `OSLC4Net.Core` requires .NET 10 to be able to use the `[Experimental]` annotation.
+- `OSLC4Net.Client` requires .NET 10.
+- `OslcClient` now has a `DefaultRequestParams` property for default request parameters configuration.
+- ❗️ `SignedByteNode` (which corresponds to `xsd:byte`) is now parsed as C# `sbyte` (signed byte) instead of `byte`.
+- 👉 Core `Property` is no longer `IComparable<T>` (because it is not immutable). Use `PropertyNameComparer` instead if you need sorting by name in some context.
+  - Users of `Property` collections are responsible to prevent duplicates, e.g. in `AutomationPlan`.
 - ❗️ Generated OSLC domain models now declare each RDF property once, based on `OslcPropertyDefinition`, instead of redeclaring inherited properties on derived classes. Update binary consumers and reflection code that depend on a derived declaration; source code can continue to access the property through the derived type.
   - `ChangeNotice.AffectedByDefect` now comes from `ChangeRequest`.
   - `ChangeSetSelections.Selects` now comes from `Selections`.
@@ -47,7 +51,9 @@ No security updates are included in this release.
 
 ### Deprecated
 
-- The RDF type getters and setters, `GetRdfTypes()` and `GetTypes()`, are deprecated; use the `.Types` property instead.
+- 👉 `OslcRestClient` remains deprecated since 0.5.0. Use `OslcClient` instead.
+- Getters and setters for the RDF type (both `GetRdfTypes()` and `GetTypes()`)
+  are deprecated in favor of the `.Types` property.
 
 ### Removed
 
