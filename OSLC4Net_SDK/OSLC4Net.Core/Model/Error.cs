@@ -4,8 +4,8 @@ namespace OSLC4Net.Core.Model;
 
 [OslcNamespace(OslcConstants.OSLC_CORE_NAMESPACE)]
 [OslcResourceShape(
-    title = "OSLC Error Resource Shape",
-    describes = new[] { OslcConstants.TYPE_ERROR }
+    Title = "OSLC Error Resource Shape",
+    Describes = new[] { OslcConstants.TYPE_ERROR }
 )]
 public class Error
 {

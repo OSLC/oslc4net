@@ -23,7 +23,7 @@ public class OslcCoreDuplicatePropertyDefinitionException(
     OslcPropertyDefinition oslcPropertyDefinition
 )
     : OslcCoreApplicationException(
-        $"OSLC1002: Duplicate property definition annotation {oslcPropertyDefinition.value} for class {resourceType.Name}"
+        $"OSLC1002: Duplicate property definition annotation {oslcPropertyDefinition.Value} for class {resourceType.Name}"
     )
 {
     public Type ResourceType { get; } = resourceType;

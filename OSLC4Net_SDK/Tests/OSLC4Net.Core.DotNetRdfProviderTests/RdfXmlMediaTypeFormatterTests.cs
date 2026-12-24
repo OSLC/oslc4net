@@ -40,7 +40,7 @@ public class RdfXmlMediaTypeFormatterTests
         var rdfXml = await RdfHelpers.SerializeAsync(
             formatter,
             changeRequest1,
-            OslcMediaType.APPLICATION_RDF_XML_TYPE
+            OslcMediaType.ApplicationRdfXmlType
         );
 
         Debug.WriteLine(rdfXml);
@@ -48,7 +48,7 @@ public class RdfXmlMediaTypeFormatterTests
         var changeRequest2 = await RdfHelpers.DeserializeAsync<ChangeRequest>(
             formatter,
             rdfXml,
-            OslcMediaType.APPLICATION_RDF_XML_TYPE
+            OslcMediaType.ApplicationRdfXmlType
         );
 
         await Assert.That(changeRequest2).IsNotNull();
@@ -98,7 +98,7 @@ public class RdfXmlMediaTypeFormatterTests
         var rdfXml = await RdfHelpers.SerializeCollectionAsync(
             formatter,
             crListOut,
-            OslcMediaType.APPLICATION_RDF_XML_TYPE
+            OslcMediaType.ApplicationRdfXmlType
         );
 
         Debug.WriteLine(rdfXml);
@@ -107,7 +107,7 @@ public class RdfXmlMediaTypeFormatterTests
             await RdfHelpers.DeserializeCollectionAsync<ChangeRequest>(
                 formatter,
                 rdfXml,
-                OslcMediaType.APPLICATION_RDF_XML_TYPE
+                OslcMediaType.ApplicationRdfXmlType
             ) ?? throw new InvalidOperationException()
         ).ToList();
         await Assert.That(crListIn.Count).IsEqualTo(crListOut.Count);
@@ -165,7 +165,7 @@ public class RdfXmlMediaTypeFormatterTests
         var rdfXml = await RdfHelpers.SerializeAsync(
             formatter,
             changeRequest1,
-            OslcMediaType.APPLICATION_XML_TYPE
+            OslcMediaType.ApplicationXmlType
         );
 
         Debug.WriteLine(rdfXml);
@@ -173,7 +173,7 @@ public class RdfXmlMediaTypeFormatterTests
         var changeRequest2 = await RdfHelpers.DeserializeAsync<ChangeRequest>(
             formatter,
             rdfXml,
-            OslcMediaType.APPLICATION_XML_TYPE
+            OslcMediaType.ApplicationXmlType
         );
 
         await Assert.That(changeRequest2).IsNotNull();
@@ -202,7 +202,7 @@ public class RdfXmlMediaTypeFormatterTests
         var turtle = await RdfHelpers.SerializeAsync(
             formatter,
             changeRequest1,
-            OslcMediaType.TEXT_TURTLE_TYPE
+            OslcMediaType.TextTurtleType
         );
 
         Debug.WriteLine(turtle);
@@ -210,7 +210,7 @@ public class RdfXmlMediaTypeFormatterTests
         var changeRequest2 = await RdfHelpers.DeserializeAsync<ChangeRequest>(
             formatter,
             turtle,
-            OslcMediaType.TEXT_TURTLE_TYPE
+            OslcMediaType.TextTurtleType
         );
 
         await Assert.That(changeRequest2).IsNotNull();
@@ -239,7 +239,7 @@ public class RdfXmlMediaTypeFormatterTests
         var jsonLd = await RdfHelpers.SerializeAsync(
             formatter,
             changeRequest1,
-            OslcMediaType.APPLICATION_JSON_LD_TYPE
+            OslcMediaType.ApplicationJsonLdType
         );
 
         Debug.WriteLine(jsonLd);
@@ -247,7 +247,7 @@ public class RdfXmlMediaTypeFormatterTests
         var changeRequest2 = await RdfHelpers.DeserializeAsync<ChangeRequest>(
             formatter,
             jsonLd,
-            OslcMediaType.APPLICATION_JSON_LD_TYPE
+            OslcMediaType.ApplicationJsonLdType
         );
 
         await Assert.That(changeRequest2).IsNotNull();

@@ -32,7 +32,7 @@ internal sealed class NestedPropertyImpl : PropertyImpl, NestedProperty
         )
     {
         this.tree = tree;
-        // children = PropertiesImpl.CreateChildren((CommonTree)tree.GetChild(1), prefixMap);
+        // children = PropertiesImpl.CreateChildren((CommonTree)tree.GetChild(1), PrefixMap);
     }
 
     public IList<Property> Children
@@ -41,7 +41,7 @@ internal sealed class NestedPropertyImpl : PropertyImpl, NestedProperty
         {
             if (children == null)
             {
-                children = PropertiesImpl.CreateChildren((CommonTree)tree.GetChild(1), prefixMap);
+                children = PropertiesImpl.CreateChildren((CommonTree)tree.GetChild(1), PrefixMap);
             }
 
             return children;

@@ -23,8 +23,8 @@ namespace OSLC4Net.Core.Model;
 /// </summary>
 [OslcNamespace(OslcConstants.OSLC_CORE_NAMESPACE)]
 [OslcResourceShape(
-    title = "OSLC Creation Factory Resource Shape",
-    describes = new[] { OslcConstants.TYPE_CREATION_FACTORY }
+    Title = "OSLC Creation Factory Resource Shape",
+    Describes = new[] { OslcConstants.TYPE_CREATION_FACTORY }
 )]
 public class CreationFactory : AbstractResource
 {

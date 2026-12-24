@@ -22,8 +22,8 @@ namespace OSLC4Net.Core.Model;
 /// </summary>
 [OslcNamespace(OslcConstants.OSLC_CORE_NAMESPACE)]
 [OslcResourceShape(
-    title = "OSLC Resource Shape Resource Shape",
-    describes = new[] { OslcConstants.TYPE_RESOURCE_SHAPE }
+    Title = "OSLC Resource Shape Resource Shape",
+    Describes = new[] { OslcConstants.TYPE_RESOURCE_SHAPE }
 )]
 public class ResourceShape : AbstractResource
 {

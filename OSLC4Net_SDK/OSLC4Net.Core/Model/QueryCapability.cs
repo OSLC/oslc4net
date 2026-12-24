@@ -22,8 +22,8 @@ namespace OSLC4Net.Core.Model;
 /// </summary>
 [OslcNamespace(OslcConstants.OSLC_CORE_NAMESPACE)]
 [OslcResourceShape(
-    title = "OSLC Query Capability Resource Shape",
-    describes = new[] { OslcConstants.TYPE_QUERY_CAPABILITY }
+    Title = "OSLC Query Capability Resource Shape",
+    Describes = new[] { OslcConstants.TYPE_QUERY_CAPABILITY }
 )]
 public class QueryCapability : AbstractResource
 {

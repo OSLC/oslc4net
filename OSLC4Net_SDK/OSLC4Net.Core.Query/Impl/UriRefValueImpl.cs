@@ -31,7 +31,7 @@ internal sealed class UriRefValueImpl : ValueImpl, UriRefValue
         {
             if (value == null)
             {
-                value = tree.Text;
+                value = Tree.Text;
                 value = value.Substring(1, value.Length - 2);
             }
 

@@ -23,8 +23,8 @@ namespace OSLC4Net.Core.Model;
 /// </summary>
 [OslcNamespace(OslcConstants.OSLC_CORE_NAMESPACE)]
 [OslcResourceShape(
-    title = "OSLC Compact Resource Shape",
-    describes = new[] { OslcConstants.TYPE_COMPACT }
+    Title = "OSLC Compact Resource Shape",
+    Describes = new[] { OslcConstants.TYPE_COMPACT }
 )]
 public class Compact : AbstractResource
 {

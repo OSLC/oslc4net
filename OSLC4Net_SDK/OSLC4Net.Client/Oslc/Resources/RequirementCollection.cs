@@ -24,8 +24,8 @@ namespace OSLC4Net.Client.Oslc.Resources;
 /// </summary>
 [OslcNamespace(RmConstants.REQUIREMENTS_MANAGEMENT_NAMESPACE)]
 [OslcResourceShape(
-    title = "Requirement Collection Resource Shape",
-    describes = new string[] { RmConstants.TYPE_REQUIREMENT_COLLECTION }
+    Title = "Requirement Collection Resource Shape",
+    Describes = new string[] { RmConstants.TYPE_REQUIREMENT_COLLECTION }
 )]
 [Obsolete("See OSLC4Net.Domains.RequirementsManagement")]
 public class RequirementCollection : RequirementBase

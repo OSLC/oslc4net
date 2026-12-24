@@ -23,8 +23,8 @@ namespace OSLC4Net.Core.Model;
 /// </summary>
 [OslcNamespace(OslcConstants.OSLC_CORE_NAMESPACE)]
 [OslcResourceShape(
-    title = "OSLC Service Provider Resource Shape",
-    describes = [OslcConstants.TYPE_SERVICE_PROVIDER]
+    Title = "OSLC Service Provider Resource Shape",
+    Describes = [OslcConstants.TYPE_SERVICE_PROVIDER]
 )]
 public class ServiceProvider : AbstractResource
 {

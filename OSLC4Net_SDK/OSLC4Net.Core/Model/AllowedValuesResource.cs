@@ -10,8 +10,8 @@ namespace OSLC4Net.Core.Model;
 [OslcNamespace(OslcConstants.OSLC_CORE_NAMESPACE)]
 [OslcName("AllowedValues")]
 [OslcResourceShape(
-    title = "OSLC Allowed Values Resource Shape",
-    describes = new[] { OslcConstants.TYPE_ALLOWED_VALUES }
+    Title = "OSLC Allowed Values Resource Shape",
+    Describes = new[] { OslcConstants.TYPE_ALLOWED_VALUES }
 )]
 public sealed class AllowedValuesResource<T> : IResource
 {

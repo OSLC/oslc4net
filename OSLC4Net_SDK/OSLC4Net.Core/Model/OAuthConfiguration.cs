@@ -22,8 +22,8 @@ namespace OSLC4Net.Core.Model;
 /// </summary>
 [OslcNamespace(OslcConstants.OSLC_CORE_NAMESPACE)]
 [OslcResourceShape(
-    title = "OSLC OAuth Configuration Resource Shape",
-    describes = new[] { OslcConstants.TYPE_O_AUTH_CONFIGURATION }
+    Title = "OSLC OAuth Configuration Resource Shape",
+    Describes = new[] { OslcConstants.TYPE_O_AUTH_CONFIGURATION }
 )]
 public class OAuthConfiguration : AbstractResource
 {

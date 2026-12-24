@@ -20,13 +20,13 @@ public class TypesPropertyRoundtripTests
         var rdfXml = await RdfHelpers.SerializeAsync(
             formatter,
             cr,
-            OslcMediaType.APPLICATION_RDF_XML_TYPE
+            OslcMediaType.ApplicationRdfXmlType
         );
 
         var deserialized = await RdfHelpers.DeserializeAsync<ChangeRequest>(
             formatter,
             rdfXml,
-            OslcMediaType.APPLICATION_RDF_XML_TYPE
+            OslcMediaType.ApplicationRdfXmlType
         );
 
         await Assert.That(deserialized).IsNotNull();
@@ -64,13 +64,13 @@ public class TypesPropertyRoundtripTests
         var rdfXml = await RdfHelpers.SerializeAsync(
             formatter,
             cr,
-            OslcMediaType.APPLICATION_RDF_XML_TYPE
+            OslcMediaType.ApplicationRdfXmlType
         );
 
         var deserialized = await RdfHelpers.DeserializeAsync<ChangeRequest>(
             formatter,
             rdfXml,
-            OslcMediaType.APPLICATION_RDF_XML_TYPE
+            OslcMediaType.ApplicationRdfXmlType
         );
 
         await Assert.That(deserialized).IsNotNull();

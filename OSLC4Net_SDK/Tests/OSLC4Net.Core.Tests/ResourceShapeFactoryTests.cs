@@ -394,8 +394,8 @@ public class ResourceShapeFactoryTests
 // Test resource class for getter/setter pattern testing
 
 [OslcResourceShape(
-    title = "Test Resource Shape",
-    describes = new[] { "http://example.com/TestResource" }
+    Title = "Test Resource Shape",
+    Describes = new[] { "http://example.com/TestResource" }
 )]
 public class TestResourceWithGetterSetterPattern
 {
@@ -425,8 +425,8 @@ public class TestResourceWithGetterSetterPattern
 
 // Test resource class for ISet<Uri> testing
 [OslcResourceShape(
-    title = "Test Resource Shape",
-    describes = new[] { "http://example.com/TestResource" }
+    Title = "Test Resource Shape",
+    Describes = new[] { "http://example.com/TestResource" }
 )]
 public class TestResourceWithISetUri
 {
@@ -439,8 +439,8 @@ public class TestResourceWithISetUri
 
 // Test resource class for ICollection<Uri> testing
 [OslcResourceShape(
-    title = "Test Resource Shape",
-    describes = new[] { "http://example.com/TestResource" }
+    Title = "Test Resource Shape",
+    Describes = new[] { "http://example.com/TestResource" }
 )]
 public class TestResourceWithICollectionUri
 {
@@ -463,8 +463,8 @@ public class TestResourceWithICollectionUri
 
 // Test resource class for List<Uri> testing
 [OslcResourceShape(
-    title = "Test Resource Shape",
-    describes = new[] { "http://example.com/TestResource" }
+    Title = "Test Resource Shape",
+    Describes = new[] { "http://example.com/TestResource" }
 )]
 public class TestResourceWithListUri
 {
@@ -487,8 +487,8 @@ public class TestResourceWithListUri
 
 // Test resource class for Uri[] testing
 [OslcResourceShape(
-    title = "Test Resource Shape",
-    describes = new[] { "http://example.com/TestResource" }
+    Title = "Test Resource Shape",
+    Describes = new[] { "http://example.com/TestResource" }
 )]
 public class TestResourceWithUriArray
 {
@@ -511,8 +511,8 @@ public class TestResourceWithUriArray
 
 // Test resource class for HashSet<Uri> testing
 [OslcResourceShape(
-    title = "Test Resource Shape",
-    describes = new[] { "http://example.com/TestResource" }
+    Title = "Test Resource Shape",
+    Describes = new[] { "http://example.com/TestResource" }
 )]
 public class TestResourceWithHashSetUri
 {

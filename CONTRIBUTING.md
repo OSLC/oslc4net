@@ -124,7 +124,10 @@ Dependabot is configured (via `.github/dependabot.yml`) to emit `build:` prefixe
 
 ## Coding conventions
 
-Follow _Framework Design Guidelines_ where possible.
+Follow _Framework Design Guidelines_ where possible. Keep instance fields private;
+use correctly named properties when callers or derived types need access. Follow
+the guideline exceptions for public constants and immutable `static readonly`
+predefined values.
 
 Format C# code with the repository-pinned CSharpier tool before committing,
 running the commands from `OSLC4Net_SDK`:

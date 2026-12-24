@@ -21,8 +21,8 @@ namespace OSLC4Net.Client.Oslc.Resources;
 
 [OslcNamespace(CmConstants.CHANGE_MANAGEMENT_NAMESPACE)]
 [OslcResourceShape(
-    title = "Change Request Resource Shape",
-    describes = new string[] { CmConstants.TYPE_CHANGE_REQUEST }
+    Title = "Change Request Resource Shape",
+    Describes = new string[] { CmConstants.TYPE_CHANGE_REQUEST }
 )]
 public class ChangeRequest : AbstractResource
 {

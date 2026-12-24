@@ -42,7 +42,7 @@ public sealed class KerMLDomainTests
                 (
                     Attribute.GetCustomAttribute(property, typeof(OslcPropertyDefinition))
                     as OslcPropertyDefinition
-                )?.value == sourceProperty
+                )?.Value == sourceProperty
             )
             .ToArray();
 

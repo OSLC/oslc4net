@@ -1308,7 +1308,7 @@ public class DotNetRdfHelper(ILogger<DotNetRdfHelper> logger)
 
             if (setMethod != null)
             {
-                result.Add(oslcPropertyDefinitionAnnotation.value, setMethod);
+                result.Add(oslcPropertyDefinitionAnnotation.Value, setMethod);
             }
             else
             {
@@ -1326,7 +1326,7 @@ public class DotNetRdfHelper(ILogger<DotNetRdfHelper> logger)
                 continue;
             }
 
-            result.Add(oslcPropertyDefinitionAnnotation.value, propertyInfo);
+            result.Add(oslcPropertyDefinitionAnnotation.Value, propertyInfo);
         }
 
         return result;
@@ -1340,7 +1340,7 @@ public class DotNetRdfHelper(ILogger<DotNetRdfHelper> logger)
         IDictionary<string, object>? oslcProperties
     )
     {
-        if (oslcProperties == OSLC4NetConstants.OSLC4NET_PROPERTY_SINGLETON)
+        if (oslcProperties == OSLC4NetConstants.Oslc4NetPropertySingleton)
         {
             return;
         }
@@ -1390,7 +1390,7 @@ public class DotNetRdfHelper(ILogger<DotNetRdfHelper> logger)
             {
                 if (
                     oslcProperties.TryGetValue(
-                        oslcPropertyDefinitionAnnotation.value,
+                        oslcPropertyDefinitionAnnotation.Value,
                         out var mapObj
                     ) && mapObj is IDictionary<string, object> map
                 )
@@ -1402,7 +1402,7 @@ public class DotNetRdfHelper(ILogger<DotNetRdfHelper> logger)
                     && !(oslcProperties is NestedWildcardProperties)
                 )
                 {
-                    nestedProperties = OSLC4NetConstants.OSLC4NET_PROPERTY_SINGLETON;
+                    nestedProperties = OSLC4NetConstants.Oslc4NetPropertySingleton;
                 }
                 else if (oslcProperties is NestedWildcardProperties properties)
                 {
@@ -1451,7 +1451,7 @@ public class DotNetRdfHelper(ILogger<DotNetRdfHelper> logger)
             {
                 if (
                     oslcProperties.TryGetValue(
-                        oslcPropertyDefinitionAnnotation.value,
+                        oslcPropertyDefinitionAnnotation.Value,
                         out var mapObj
                     ) && mapObj is IDictionary<string, object> map
                 )
@@ -1463,7 +1463,7 @@ public class DotNetRdfHelper(ILogger<DotNetRdfHelper> logger)
                     && !(oslcProperties is NestedWildcardProperties)
                 )
                 {
-                    nestedProperties = OSLC4NetConstants.OSLC4NET_PROPERTY_SINGLETON;
+                    nestedProperties = OSLC4NetConstants.Oslc4NetPropertySingleton;
                 }
                 else if (oslcProperties is NestedWildcardProperties properties)
                 {
@@ -1553,7 +1553,7 @@ public class DotNetRdfHelper(ILogger<DotNetRdfHelper> logger)
                     && !(properties is NestedWildcardProperties)
                 )
                 {
-                    nestedProperties = OSLC4NetConstants.OSLC4NET_PROPERTY_SINGLETON;
+                    nestedProperties = OSLC4NetConstants.Oslc4NetPropertySingleton;
                 }
                 else if (properties is NestedWildcardProperties wildcardProperties)
                 {
@@ -1773,14 +1773,14 @@ public class DotNetRdfHelper(ILogger<DotNetRdfHelper> logger)
         bool onlyNested
     )
     {
-        var propertyDefinition = propertyDefinitionAnnotation.value;
+        var propertyDefinition = propertyDefinitionAnnotation.Value;
 
         var nameAnnotation = InheritedMethodAttributeHelper.GetAttribute<OslcName>(method);
 
         string name;
         if (nameAnnotation != null)
         {
-            name = nameAnnotation.value;
+            name = nameAnnotation.Value;
         }
         else
         {
@@ -1800,7 +1800,7 @@ public class DotNetRdfHelper(ILogger<DotNetRdfHelper> logger)
             method
         );
 
-        var xmlLiteral = valueTypeAnnotation is { value: ValueType.XMLLiteral };
+        var xmlLiteral = valueTypeAnnotation is { Value: ValueType.XMLLiteral };
 
         var attribute = graph.CreateUriNode(new Uri(propertyDefinition));
 
@@ -1818,12 +1818,12 @@ public class DotNetRdfHelper(ILogger<DotNetRdfHelper> logger)
 
         if (
             collectionType != null
-            && OslcConstants.RDF_NAMESPACE.Equals(collectionType.namespaceURI)
+            && OslcConstants.RDF_NAMESPACE.Equals(collectionType.NamespaceUri)
             && (
-                RDF_LIST.Equals(collectionType.collectionType)
-                || RDF_ALT.Equals(collectionType.collectionType)
-                || RDF_BAG.Equals(collectionType.collectionType)
-                || RDF_SEQ.Equals(collectionType.collectionType)
+                RDF_LIST.Equals(collectionType.CollectionType)
+                || RDF_ALT.Equals(collectionType.CollectionType)
+                || RDF_BAG.Equals(collectionType.CollectionType)
+                || RDF_SEQ.Equals(collectionType.CollectionType)
             )
         )
         {
@@ -1924,7 +1924,7 @@ public class DotNetRdfHelper(ILogger<DotNetRdfHelper> logger)
         IGraph graph
     )
     {
-        if (RDF_LIST.Equals(collectionType.collectionType))
+        if (RDF_LIST.Equals(collectionType.CollectionType))
         {
             INode root = graph.CreateBlankNode();
             var current = root;
@@ -1978,7 +1978,7 @@ public class DotNetRdfHelper(ILogger<DotNetRdfHelper> logger)
 
         INode container = graph.CreateBlankNode();
 
-        if (RDF_ALT.Equals(collectionType.collectionType))
+        if (RDF_ALT.Equals(collectionType.CollectionType))
         {
             graph.Assert(
                 new Triple(
@@ -1988,7 +1988,7 @@ public class DotNetRdfHelper(ILogger<DotNetRdfHelper> logger)
                 )
             );
         }
-        else if (RDF_BAG.Equals(collectionType.collectionType))
+        else if (RDF_BAG.Equals(collectionType.CollectionType))
         {
             graph.Assert(
                 new Triple(
@@ -2218,7 +2218,7 @@ public class DotNetRdfHelper(ILogger<DotNetRdfHelper> logger)
 
                 if (
                     isReifiedResource
-                    && nestedProperties != OSLC4NetConstants.OSLC4NET_PROPERTY_SINGLETON
+                    && nestedProperties != OSLC4NetConstants.Oslc4NetPropertySingleton
                 )
                 {
                     AddReifiedStatements(graph, triple, obj, nestedProperties!);
@@ -2305,13 +2305,13 @@ public class DotNetRdfHelper(ILogger<DotNetRdfHelper> logger)
         {
             var oslcNamespaceDefinitionAnnotations = (OslcNamespaceDefinition[])
                 oslcSchemaAttribute[0]
-                    .namespaceType.GetMethod("GetNamespaces", Type.EmptyTypes)!
+                    .NamespaceType.GetMethod("GetNamespaces", Type.EmptyTypes)!
                     .Invoke(null, null)!;
 
             foreach (var oslcNamespaceDefinitionAnnotation in oslcNamespaceDefinitionAnnotations)
             {
-                var prefix = oslcNamespaceDefinitionAnnotation.prefix;
-                var namespaceURI = oslcNamespaceDefinitionAnnotation.namespaceURI;
+                var prefix = oslcNamespaceDefinitionAnnotation.Prefix;
+                var namespaceURI = oslcNamespaceDefinitionAnnotation.NamespaceUri;
 
                 namespaceMappings.AddNamespace(prefix, new Uri(namespaceURI));
             }

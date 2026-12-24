@@ -22,8 +22,8 @@ namespace OSLC4Net.Core.Model;
 /// </summary>
 [OslcNamespace(OslcConstants.OSLC_CORE_NAMESPACE)]
 [OslcResourceShape(
-    title = "OSLC Dialog Resource Shape",
-    describes = new[] { OslcConstants.TYPE_DIALOG }
+    Title = "OSLC Dialog Resource Shape",
+    Describes = new[] { OslcConstants.TYPE_DIALOG }
 )]
 public class Dialog : AbstractResource
 {
